@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Takt</title>
+<meta name="description" content="Zykluskalender ohne Abo, ohne Konto. Alle Einträge bleiben auf deinem Handy.">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Takt">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#EFEDF5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B1428" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no,date=no">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<style>
+:root{
+  --bg:#EFEDF5; --sheet:#FFFFFF; --ink:#2A1B3D; --soft:#665A78; --line:#D9D4E4; --press:#E4E0EE;
+  --men:#B4235A; --fol:#3E8E7E; --ovu:#D98A1F; --lut:#6A5FC1;
+  --men-t:#A01C4E; --fol-t:#2B6B5E; --ovu-t:#8F5506; --lut-t:#5348A8;
+  --on:#FFFFFF; --round:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#1B1428; --sheet:#271E38; --ink:#F3EFFA; --soft:#B3A8C6; --line:#3D3252; --press:#33284A;
+  --men:#E0568A; --fol:#5DB8A5; --ovu:#EDA944; --lut:#968CEB;
+  --men-t:#F285AD; --fol-t:#7ED0BF; --ovu-t:#F2BC69; --lut-t:#B3ABF5;
+  --on:#1B1428; color-scheme:dark;
+}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;-webkit-text-size-adjust:100%}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--round);font-weight:700;letter-spacing:-.01em;line-height:1.15;text-wrap:balance}
+button,input,textarea{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--lut);outline-offset:2px}
+.app{height:100dvh;display:flex;flex-direction:column;max-width:520px;margin:0 auto}
+.view{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:calc(env(safe-area-inset-top) + 14px) 20px 28px}
+.view:focus{outline:none}
+
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);padding:6px 12px calc(env(safe-area-inset-bottom) + 6px)}
+.tabs button{display:grid;justify-items:center;gap:2px;padding:6px 0;min-height:48px;font-size:12px;font-weight:500;color:var(--soft);border-radius:12px}
+.tabs svg{width:24px;height:24px}
+.tabs [aria-current=page]{color:var(--ink);font-weight:700}
+svg.i{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;min-height:44px}
+.top h1{font-size:28px}
+.top p{color:var(--soft);margin-top:4px}
+.ico{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;flex:none;margin:-6px -10px 0 0}
+.ico svg{width:25px;height:25px}
+
+.ring{position:relative;width:min(100%,370px,48dvh);min-width:270px;margin:12px auto 0;aspect-ratio:1;touch-action:pan-y;border-radius:50%;cursor:pointer}
+.ring svg{width:100%;height:100%;display:block}
+.mid{position:absolute;inset:25%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;line-height:1.25}
+.mid .d{font-size:14px;color:var(--soft)}
+.mid .p{font:700 23px/1.12 var(--round);margin:3px 0 4px}
+.mid .t{font-size:14px}
+.back{display:block;margin:2px auto 0;min-height:36px;padding:0 14px;font-weight:600;color:var(--lut-t);font-size:15px}
+
+.men{color:var(--men-t)}.fol{color:var(--fol-t)}.ovu{color:var(--ovu-t)}.lut{color:var(--lut-t)}
+
+.sec{margin-top:24px}
+.sec>h2{font-size:19px;margin-bottom:10px}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.flow button{display:grid;justify-items:center;align-content:center;gap:5px;min-height:66px;border-radius:14px;background:var(--sheet);font-size:12.5px;font-weight:500;border:2px solid transparent}
+.flow [aria-pressed=true]{border-color:var(--men);font-weight:700}
+.drops{display:flex;gap:2px;height:16px;align-items:center}
+.drops i{width:9px;height:9px;background:var(--men);border-radius:50% 50% 50% 0;transform:rotate(135deg)}
+.drops i.s{width:5px;height:5px;border-radius:50%}
+.drops b{width:14px;height:2px;background:var(--soft);border-radius:2px}
+
+.seg{display:flex;background:var(--press);border-radius:12px;padding:3px;margin-bottom:6px}
+.seg button{flex:1;min-height:38px;border-radius:10px;font-size:15px;font-weight:500;color:var(--soft)}
+.seg [aria-pressed=true]{background:var(--sheet);color:var(--ink);font-weight:600}
+.phases{list-style:none;margin:0;padding:0}
+.phases li{display:grid;grid-template-columns:8px 1fr auto;gap:2px 12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.phases li:last-child{border-bottom:0}
+.phases .bar{width:8px;height:100%;min-height:36px;border-radius:4px;grid-row:1/3}
+.phases strong{font-weight:600}
+.phases .when{font-variant-numeric:tabular-nums;font-weight:500;text-align:right}
+.phases small{grid-column:2/4;color:var(--soft);font-size:14px;line-height:1.4}
+.note{color:var(--soft);font-size:14px}
+.note+.note{margin-top:8px}
+
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border-radius:16px;background:var(--ink);color:var(--bg);font-weight:600;font-size:17px;padding:10px 18px;text-align:center}
+.btn.alt{background:var(--press);color:var(--ink)}
+.btn.warn{background:transparent;color:var(--men-t)}
+.btn+.btn{margin-top:10px}
+.btn[disabled]{opacity:.45}
+.tip{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;background:var(--press);border-radius:14px;padding:12px 14px;margin-top:14px;font-size:14.5px;line-height:1.35}
+.tip button{font-weight:700;min-height:40px;padding:0 6px;color:var(--lut-t)}
+
+/* Kalender */
+#cal{padding-top:0}
+.calhead{position:sticky;top:0;background:var(--bg);z-index:3;padding-top:calc(env(safe-area-inset-top) + 14px);margin:0 -20px;padding-inline:20px;border-bottom:1px solid var(--line)}
+.calhead .row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}
+.calhead h1{font-size:28px}
+.pill{min-height:40px;padding:0 14px;border-radius:20px;background:var(--press);font-weight:600;font-size:15px}
+.pill[aria-pressed=true]{background:var(--men);color:var(--on)}
+.wd{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:13px;color:var(--soft);padding:8px 0 6px}
+.month h2{font-size:18px;padding:22px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);row-gap:5px}
+.day{position:relative;height:50px;display:flex;justify-content:center;align-items:flex-start;padding-top:4px;font-variant-numeric:tabular-nums;font-size:16px}
+.day span{width:33px;height:33px;border-radius:50%;display:grid;place-items:center;border:2px solid transparent}
+.day::after{content:"";position:absolute;left:0;right:0;bottom:3px;height:4px;background:var(--c,transparent);opacity:var(--o,1)}
+.day.a::after{border-radius:4px 0 0 4px;left:3px}.day.z::after{border-radius:0 4px 4px 0;right:3px}.day.a.z::after{border-radius:4px}
+.day.c-men{--c:var(--men)}.day.c-fol{--c:var(--fol)}.day.c-ovu{--c:var(--ovu)}.day.c-lut{--c:var(--lut)}
+.day.fut{--o:.45}
+.day.f1 span{background:color-mix(in srgb,var(--men) 30%,transparent)}
+.day.f2 span{background:color-mix(in srgb,var(--men) 76%,var(--sheet));color:#fff}
+.day.f3 span{background:var(--men);color:var(--on)}
+.day.sp span{background:radial-gradient(circle at 50% 88%,var(--men) 0 3px,transparent 3.5px)}
+.day.pm span{border:2px dashed var(--men)}
+.day.eg span{border:2px solid var(--ovu)}
+.day.now span{font-weight:800;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.day.ex::before{content:"";position:absolute;top:3px;right:calc(50% - 20px);width:6px;height:6px;border-radius:50%;background:var(--ink)}
+.editing .day.fut{opacity:.35}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--soft);padding:12px 0 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;border-radius:50%}
+
+/* Verlauf */
+.stats{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:12px;margin-top:18px}
+.stats b{display:block;font:700 30px/1 var(--round);font-variant-numeric:tabular-nums}
+.stats b small{font-size:16px;font-weight:600}
+.stats span{font-size:14px;color:var(--soft);display:block;margin-top:5px}
+.cyc{list-style:none;margin:0;padding:0}
+.cyc li{padding:11px 0}
+.cyc .l{display:flex;justify-content:space-between;font-size:15px;margin-bottom:6px;font-variant-numeric:tabular-nums}
+.cyc .l b{font-weight:600}
+.cyc .b{display:flex;height:14px;gap:2px}
+.cyc .b i{border-radius:4px}
+
+/* Blätter */
+.veil{position:fixed;inset:0;background:rgba(20,12,32,.45);z-index:10;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--sheet);width:100%;max-width:520px;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;border-radius:24px 24px 0 0;padding:18px 20px calc(env(safe-area-inset-bottom) + 20px)}
+.sheet .flow button,.sheet .seg [aria-pressed=true]{background:var(--bg)}
+.sheet .top h1,.sheet .top h2{font-size:23px}
+@media (prefers-reduced-motion:no-preference){.sheet{animation:up .22s ease-out}@keyframes up{from{transform:translateY(40px)}}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:42px;padding:0 15px;border-radius:21px;background:var(--bg);font-size:15px;border:2px solid transparent}
+.chips [aria-pressed=true]{border-color:var(--ink);font-weight:600}
+textarea,input[type=date]{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:16px}
+textarea{resize:none;min-height:84px;display:block}
+input[type=date]{min-height:50px;-webkit-appearance:none;appearance:none;text-align:left}
+.step{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.step div:first-child{flex:1}
+.step small{display:block;color:var(--soft);font-size:13.5px;line-height:1.35}
+.stepper{display:flex;align-items:center;gap:2px;background:var(--press);border-radius:14px}
+.stepper button{width:44px;height:44px;font-size:22px;font-weight:500}
+.stepper output{min-width:30px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.err{color:var(--men-t);font-size:14px;font-weight:500;margin-top:8px}
+
+/* Anleitung */
+.how{list-style:none;counter-reset:s;margin:14px 0 0;padding:0}
+.how li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:12px;padding:11px 0;align-items:start}
+.how li::before{content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:700 15px var(--round)}
+.how li>div{padding-top:3px}
+.how small{display:block;color:var(--soft);font-size:14px;margin-top:3px}
+.key{display:inline-flex;align-items:center;gap:6px;background:var(--press);border-radius:9px;padding:2px 9px;font-weight:600;white-space:nowrap}
+.key svg{width:18px;height:18px}
+.full .how+.btn{margin-top:18px}
+.mark{width:72px;height:72px;margin-bottom:16px;display:block}
+.lead{font-size:17px;color:var(--soft);margin-top:10px}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 84px);transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:14px;padding:11px 18px;font-weight:500;font-size:15px;z-index:30;max-width:88vw;text-align:center}
+</style>
+</head>
+<body>
+<noscript><div style="padding:48px 24px;font-size:18px;line-height:1.5;max-width:520px;margin:0 auto"><h1 style="font-size:28px;margin-bottom:12px">Das ist nur die Dateivorschau</h1><p>Hier kann Takt nicht starten. Lass dir den Link zur App schicken und öffne ihn in Safari oder Chrome.</p></div></noscript>
+<div class="app" id="app">
+  <main class="view full" id="setup" hidden tabindex="-1"></main>
+  <main class="view" id="home" hidden tabindex="-1"></main>
+  <main class="view" id="cal" hidden tabindex="-1"></main>
+  <main class="view" id="log" hidden tabindex="-1"></main>
+  <nav class="tabs" id="tabs" hidden aria-label="Bereiche">
+    <button data-tab="home"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke-dasharray="2.4 3.5"/><circle cx="12" cy="12" r="2.2"/></svg>Zyklus</button>
+    <button data-tab="cal"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Kalender</button>
+    <button data-tab="log"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h13M4 12h16M4 17.5h10"/></svg>Verlauf</button>
+  </nav>
+</div>
+<div id="layer"></div>
+<div id="say" role="status" aria-live="polite"></div>
+<input type="file" id="file" accept=".json,application/json" hidden>
+
+<script>
+"use strict";
+/* ---------- Datum: alles als Tagesnummer, damit Zeitumstellung nichts verschiebt ---------- */
+const DAY=864e5;
+const num=s=>{const[y,m,d]=s.split("-").map(Number);return Date.UTC(y,m-1,d)/DAY};
+const iso=n=>new Date(n*DAY).toISOString().slice(0,10);
+const today=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/DAY};
+const F=o=>{const f=new Intl.DateTimeFormat("de-DE",{timeZone:"UTC",...o});return n=>f.format(new Date(n*DAY))};
+const fShort=F({day:"numeric",month:"short"}),fLong=F({weekday:"long",day:"numeric",month:"long"}),fMid=F({weekday:"short",day:"numeric",month:"short"}),fMonth=F({month:"long",year:"numeric"}),fY=F({day:"numeric",month:"short",year:"numeric"});
+const span=(a,b)=>{if(a===b)return fShort(a);const A=new Date(a*DAY),B=new Date(b*DAY);return A.getUTCMonth()===B.getUTCMonth()?A.getUTCDate()+".–"+fShort(b):fShort(a)+" – "+fShort(b)};
+const tage=n=>n===1?"1 Tag":n+" Tage", tagen=n=>n===1?"einem Tag":n+" Tagen";
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+
+/* ---------- Speicher (nur auf diesem Gerät) ---------- */
+const KEY="takt.v1";
+const SYM=["Krämpfe","Kopfschmerzen","Rückenschmerzen","Brustspannen","Blähbauch","Pickel","Müde","Gereizt","Traurig","Gute Laune","Heißhunger","Lust auf Sex"];
+const LIM={cycle:[20,45,28],period:[2,10,5],luteal:[10,16,14]};
+const fresh=()=>({v:1,days:{},set:{cycle:28,period:5,luteal:14},ready:false,backup:0});
+let canSave=true;
+function clean(o){
+  const r=fresh();if(!o||typeof o!=="object")return r;
+  for(const[k,v]of Object.entries(o.days||{})){
+    if(!/^\d{4}-\d\d-\d\d$/.test(k)||!v||typeof v!=="object"||isNaN(num(k))||iso(num(k))!==k)continue;
+    const e={};
+    if([.5,1,2,3].includes(v.f))e.f=v.f;
+    if(Array.isArray(v.s)){const s=SYM.filter(x=>v.s.includes(x));if(s.length)e.s=s}
+    if(typeof v.n==="string"&&v.n.trim())e.n=v.n.slice(0,1000);
+    if(Object.keys(e).length)r.days[k]=e;
+  }
+  for(const k in LIM){const x=Math.round(Number(o.set&&o.set[k]));if(x)r.set[k]=clamp(x,LIM[k][0],LIM[k][1])}
+  r.ready=!!o.ready;r.backup=Number(o.backup)||0;return r;
+}
+function load(){try{return clean(JSON.parse(localStorage.getItem(KEY)))}catch(e){return fresh()}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db));canSave=true}catch(e){canSave=false;say("Speichern klappt hier nicht. Öffne die App über den Home-Bildschirm.")}}
+try{localStorage.setItem(KEY+".t","1");localStorage.removeItem(KEY+".t")}catch(e){canSave=false}
+let db=load();
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+
+/* ---------- Berechnung ---------- */
+const PH={men:"Menstruation",fol:"Follikelphase",ovu:"Eisprung",lut:"Lutealphase"};
+const INFO={
+  men:"Die Blutung. Mit ihrem ersten Tag beginnt der Zyklus.",
+  fol:"Eine neue Eizelle reift heran, das Östrogen steigt.",
+  ovu:"Die Eizelle wird freigesetzt. Etwa ab fünf Tage davor ist eine Schwangerschaft möglich.",
+  lut:"Das Progesteron steigt. PMS zeigt sich, wenn überhaupt, meist in den letzten Tagen davon."
+};
+const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
+function model(t){
+  const bleed=Object.keys(db.days).filter(k=>db.days[k].f>=1).map(num).filter(n=>n<=t).sort((a,b)=>a-b);
+  const per=[];
+  for(const n of bleed){const l=per[per.length-1];if(l&&n-l.end<=4)l.end=n;else if(l&&n-l.start<18)continue; /* Zwischenblutung, kein neuer Zyklus */
+    else per.push({start:n,end:n})}
+  const lens=[];for(let i=1;i<per.length;i++){const l=per[i].start-per[i-1].start;if(l>=18&&l<=50)lens.push(l)}
+  const last=lens.slice(-6), plen=per.filter((p,i)=>p.end>p.start&&(i<per.length-1||p.end<t-1)).map(p=>p.end-p.start+1).slice(-6);
+  const C=last.length>=2?Math.round(mean(last)):db.set.cycle;
+  const P=clamp(plen.length>=2?Math.round(mean(plen)):db.set.period,2,10);
+  let dev=3;if(last.length>=3){const m=mean(last);dev=clamp(Math.round(Math.sqrt(mean(last.map(x=>(x-m)**2)))),2,7)}
+  const M={t,per,C,P,dev,n:lens.length,own:last.length>=2,min:last.length?Math.min(...last):0,max:last.length?Math.max(...last):0,cyc:[]};
+  const mk=(start,len,p,real)=>{const ov=Math.max(len-db.set.luteal,6);return{start,len,p,ov,real,end:start+len-1}};
+  per.forEach((p,i)=>{
+    const logged=p.end-p.start+1;
+    if(i<per.length-1){const len=per[i+1].start-p.start,c=mk(p.start,len,logged,true);c.done=true;c.odd=len>50||len<18;M.cyc.push(c)}
+    else{
+      const running=t<p.start+P&&p.end>=t-1;
+      const day=t-p.start+1,c=mk(p.start,C,running||logged===1?Math.max(P,logged):logged,true);
+      c.late=Math.max(0,day-1-C);c.lost=c.late>21;
+      if(day>C)c.shown=day;
+      M.cur=c;M.cyc.push(c);
+    }
+  });
+  if(M.cur&&!M.cur.lost){
+    /* Bleibt die Periode aus, wandert die Vorhersage mit */
+    let s=M.cur.start+C;M.due=s<=t;if(M.due)s=t+1;
+    M.next=s;M.cur.end=s-1;
+    for(let i=0;i<4;i++){const c=mk(s,C,P,false);M.cyc.push(c);s+=C}
+  }
+  return M;
+}
+function phase(c,d){ /* d = Zyklustag ab 1 */
+  if(d<=c.p)return"men";
+  if(d<c.ov-1)return"fol";
+  if(d<=c.ov)return"ovu";
+  return"lut";
+}
+function at(M,n){
+  const c=M.cyc.find(c=>n>=c.start&&n<=c.end);
+  if(!c||c.odd||(c===M.cur&&c.lost))return null;
+  const d=n-c.start+1;return{c,d,ph:phase(c,d),egg:d===c.ov,fert:d>=c.ov-5&&d<=c.ov};
+}
+function ranges(c){
+  const r=[],s=c.start,end=c.end-c.start+1;
+  const add=(k,a,b)=>{if(b>=a)r.push([k,s+a-1,s+b-1])};
+  add("men",1,c.p);add("fol",c.p+1,c.ov-2);add("ovu",Math.max(c.ov-1,c.p+1),c.ov);add("lut",Math.max(c.ov,c.p)+1,end);
+  return r;
+}
+
+/* ---------- Hilfen ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let sayT;function say(m){const e=$("#say");e.innerHTML='<div class="toast"></div>';e.firstChild.textContent=m;clearTimeout(sayT);sayT=setTimeout(()=>e.innerHTML="",3200)}
+const ICON={
+  share:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14.5V3M8 6.5 12 2.8l4 3.7M7.5 10H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1.5"/></svg>',
+  plus:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg>',
+  dots:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>',
+  vdots:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>',
+  gear:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg>',
+  x:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>'
+};
+const FL=[[0,"Keine","<b></b>"],[.5,"Schmier","<i class=s></i>"],[1,"Leicht","<i></i>"],[2,"Mittel","<i></i><i></i>"],[3,"Stark","<i></i><i></i><i></i>"]];
+const flowRow=(v,has)=>'<div class="flow" role="group" aria-label="Blutung">'+FL.map(([f,l,i])=>`<button data-flow="${f}" aria-pressed="${f?v===f:!v&&!!has}"><span class="drops" aria-hidden="true">${i}</span>${l}</button>`).join("")+"</div>";
+function setDay(n,p){const k=iso(n),e={...(db.days[k]||{}),...p};if(!e.f)delete e.f;if(!e.s||!e.s.length)delete e.s;if(!e.n||!e.n.trim())delete e.n;if(Object.keys(e).length)db.days[k]=e;else delete db.days[k];save()}
+
+/* ---------- Startseite ---------- */
+let tab="home",sel=null,which=0;
+const polar=(r,a)=>[170+r*Math.cos(a),170+r*Math.sin(a)];
+function headline(M){
+  const c=M.cur,t=M.t;
+  if(!c)return["Noch keine Periode eingetragen","Trag unten deine Blutung ein, dann beginnt die Vorhersage."];
+  if(c.lost)return["Lange nichts eingetragen","Trag deine letzte Periode im Kalender nach, dann stimmt die Vorhersage wieder."];
+  const day=t-c.start+1;
+  if(day<=c.p)return[`Tag ${day} deiner Periode`,day===c.p?"Wahrscheinlich der letzte Tag":`Endet voraussichtlich ${fMid(c.start+c.p-1)}`];
+  const left=c.start+M.C-t;
+  if(left>0)return[left===1?"Periode wahrscheinlich morgen":`Periode in etwa ${tagen(left)}`,`Am wahrscheinlichsten ${span(Math.max(t+1,M.next-M.dev),M.next+M.dev)}`];
+  if(left===0)return["Periode wahrscheinlich heute","Trag sie unten ein, sobald sie da ist."];
+  return[`Periode ${tage(-left)} später als erwartet`,"Kleine Abweichungen sind normal. Trag sie ein, sobald sie da ist."];
+}
+function ringSVG(M,c,cur){
+  const L=c.end-c.start+1,step=2*Math.PI/L,w=Math.min(17,2*Math.PI*128/L*.62);let s="";
+  const f0=Math.max(1,c.ov-5),a0=-Math.PI/2+(f0-1)*step,a1=-Math.PI/2+c.ov*step,[x0,y0]=polar(99,a0),[x1,y1]=polar(99,a1);
+  if(c.ov<=L)s+=`<path d="M${x0} ${y0}A99 99 0 ${a1-a0>Math.PI?1:0} 1 ${x1} ${y1}" fill="none" stroke="var(--ovu)" stroke-width="3" stroke-linecap="round"/>`;
+  for(let d=1;d<=L;d++){
+    const n=c.start+d-1,a=-Math.PI/2+(d-.5)*step,e=db.days[iso(n)],f=e&&e.f>=1?e.f:0,on=n===cur;
+    const r0=on?107:112,r1=(on?153:144)+(f?f*4:0),[ax,ay]=polar(r0+w/2,a),[bx,by]=polar(r1-w/2+4,a);
+    s+=`<line x1="${ax.toFixed(1)}" y1="${ay.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" stroke="var(--${phase(c,d)})" stroke-width="${(on?w+3:w).toFixed(1)}" stroke-linecap="round" opacity="${n<=M.t||on?1:.38}"/>`;
+    if(n===M.t){const[tx,ty]=polar(167,a);s+=`<circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="3" fill="var(--ink)"/>`}
+  }
+  return`<svg viewBox="0 0 340 340" aria-hidden="true">${s}</svg>`;
+}
+function midHTML(M,n){
+  const x=at(M,n);if(!x)return"";
+  const sub=x.ph==="men"?`Tag ${x.d} von ${x.c.p}`:x.egg?"Wahrscheinlicher Tag":x.fert?"Fruchtbar möglich":`Zyklustag ${x.d}`;
+  if(M.due&&n===M.t)return`<div class="d">Heute, ${fShort(n)}</div><div class="p men">Periode erwartet</div><div class="t">Zyklustag ${x.d}</div>`;
+  return`<div class="d">${n===M.t?"Heute, "+fShort(n):fMid(n)}</div><div class="p ${x.ph}">${PH[x.ph]}</div><div class="t">${sub}</div>`;
+}
+function home(){
+  const t=today(),M=model(t),[h,p]=headline(M),c=M.cur,ok=c&&!c.lost,e=db.days[iso(t)]||{};
+  if(sel===null||!ok||sel<c.start||sel>c.end)sel=t;
+  let H=`<div class="top"><div><h1>${h}</h1><p>${p}</p></div><button class="ico" data-act="settings" aria-label="Einstellungen">${ICON.gear}</button></div>`;
+  if(!canSave)H+=`<div class="tip"><span>In diesem Fenster kann nichts gespeichert werden. Schließ den privaten Modus oder öffne die App über den Home-Bildschirm.</span><button data-act="install">Anleitung</button></div>`;
+  else if(!standalone())H+=`<div class="tip"><span>Du nutzt gerade den Browser. Dort können Einträge verloren gehen.</span><button data-act="install">Installieren</button></div>`;
+  else if(Object.keys(db.days).length>25&&t-db.backup>90)H+=`<div class="tip"><span>Zeit für eine Sicherung, falls du mal das Handy wechselst.</span><button data-act="export">Sichern</button></div>`;
+  if(ok){
+    H+=`<div class="ring" id="ring" role="slider" tabindex="0" aria-label="Tag im Zyklus" aria-valuemin="1" aria-valuemax="${c.end-c.start+1}"></div><button class="back" data-act="now">Zurück zu heute</button>`;
+  }
+  H+=`<section class="sec" style="${ok?"margin-top:8px":""}"><h2>Blutung heute</h2>${flowRow(e.f,db.days[iso(t)])}<button class="btn alt" style="margin-top:10px" data-day="${t}">${e.s||e.n?"Symptome und Notiz ändern":"Symptome oder Notiz eintragen"}</button></section>`;
+  if(ok){
+    const cs=M.cyc.slice(M.cyc.indexOf(c)),k=cs[which]||c;
+    H+=`<section class="sec"><h2>Phasen</h2><div class="seg" role="group" aria-label="Zyklus wählen">${["Dieser","Nächster","Übernächster"].map((l,i)=>`<button data-which="${i}" aria-pressed="${which===i}">${l}</button>`).join("")}</div><ul class="phases">${ranges(k).map(([q,a,b])=>`<li><span class="bar" style="background:var(--${q})"></span><strong>${PH[q]}</strong><span class="when">${q==="ovu"?"um den "+fShort(k.start+k.ov-1):span(a,b)}</span><small>${q==="ovu"?`Fruchtbar möglich etwa ${span(k.start+k.ov-6,k.start+k.ov-1)}, im Ring als dünne Linie.`:INFO[q]}</small></li>`).join("")}</ul></section>
+    <p class="note">${M.own?`Berechnet aus deinen letzten ${Math.min(M.n,6)} Zyklen.`:"Noch eine grobe Schätzung. Ab zwei abgeschlossenen Zyklen rechnet die App mit deinen eigenen Werten."} Der Eisprung wird nur geschätzt, nicht gemessen. Nicht zur Verhütung geeignet.</p>`;
+  }
+  $("#home").innerHTML=H;
+  if(ok)paintRing(M);
+}
+function paintRing(M){
+  const c=M.cur,r=$("#ring");if(!r)return;
+  r.innerHTML=ringSVG(M,c,sel)+`<div class="mid">${midHTML(M,sel)}</div>`;
+  const x=at(M,sel);r.setAttribute("aria-valuenow",sel-c.start+1);r.setAttribute("aria-valuetext",`${fLong(sel)}, ${PH[x.ph]}, Zyklustag ${x.d}`);
+  $(".back").style.visibility=sel===M.t?"hidden":"visible";
+}
+function ringPick(ev){
+  const r=$("#ring"),b=r.getBoundingClientRect(),x=ev.clientX-b.left-b.width/2,y=ev.clientY-b.top-b.height/2;
+  if(Math.hypot(x,y)<b.width*.17)return;
+  const M=model(today()),c=M.cur,L=c.end-c.start+1;let a=Math.atan2(y,x)+Math.PI/2;if(a<0)a+=2*Math.PI;
+  const n=c.start+clamp(Math.floor(a/(2*Math.PI)*L),0,L-1);if(n!==sel){sel=n;paintRing(M)}
+}
+let drag=false;
+$("#home").addEventListener("pointerdown",e=>{const r=e.target.closest("#ring");if(r){drag=true;try{r.setPointerCapture(e.pointerId)}catch(_){ }ringPick(e)}});
+$("#home").addEventListener("pointermove",e=>{if(drag)ringPick(e)});
+for(const k of["pointerup","pointercancel"])$("#home").addEventListener(k,()=>drag=false);
+$("#home").addEventListener("keydown",e=>{if(e.target.id!=="ring")return;const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(!d)return;e.preventDefault();const M=model(today());sel=clamp(sel+d,M.cur.start,M.cur.end);paintRing(M)});
+
+/* ---------- Kalender ---------- */
+let edit=false;
+function dayCell(M,n){
+  const e=db.days[iso(n)]||{},x=at(M,n),k=["day"];let l=fLong(n);
+  if(n>M.t)k.push("fut");if(n===M.t){k.push("now");l+=", heute"}
+  if(x){
+    k.push("c-"+x.ph);const wd=(new Date(n*DAY).getUTCDay()+6)%7,dom=new Date(n*DAY).getUTCDate(),p=at(M,n-1),q=at(M,n+1);
+    const lastD=new Date((n+1)*DAY).getUTCDate()===1;
+    if(!p||p.ph!==x.ph||wd===0||dom===1)k.push("a");if(!q||q.ph!==x.ph||wd===6||lastD)k.push("z");
+    l+=", "+PH[x.ph]+(n>M.t?" vorhergesagt":"");
+    if(x.egg)k.push("eg");
+    if((x.ph==="men"&&n>=M.t||M.due&&n===M.t)&&!e.f)k.push("pm");
+  }
+  if(e.f===.5){k.push("sp");l+=", Schmierblutung"}else if(e.f){k.push("f"+e.f);l+=", Blutung "+["","leicht","mittel","stark"][e.f]}
+  if(e.s||e.n){k.push("ex");l+=", Eintrag vorhanden"}
+  return`<button class="${k.join(" ")}" data-day="${n}" aria-label="${l}"><span>${new Date(n*DAY).getUTCDate()}</span></button>`;
+}
+function monthHTML(M,y,m){
+  const a=Date.UTC(y,m,1)/DAY,b=Date.UTC(y,m+1,1)/DAY,off=(new Date(a*DAY).getUTCDay()+6)%7;let s="";
+  for(let n=a;n<b;n++)s+=dayCell(M,n);
+  return`<section class="month" data-m="${a}"><h2>${fMonth(a)}</h2><div class="grid">${"<i></i>".repeat(off)}${s}</div></section>`;
+}
+function cal(keep){
+  const t=today(),M=model(t),v=$("#cal"),y=v.scrollTop,d=new Date(t*DAY);let s="";
+  const first=Math.min(...Object.keys(db.days).map(num),t);const f=new Date(first*DAY);
+  const back=Math.max(12,(d.getUTCFullYear()-f.getUTCFullYear())*12+d.getUTCMonth()-f.getUTCMonth());
+  for(let i=-back;i<=3;i++)s+=monthHTML(M,d.getUTCFullYear(),d.getUTCMonth()+i);
+  v.innerHTML=`<div class="calhead"><div class="row"><h1>Kalender</h1><button class="pill" data-act="edit" aria-pressed="${edit}">${edit?"Fertig":"Periode nachtragen"}</button></div>${edit?'<p class="note">Tippe alle Tage an, an denen du geblutet hast.</p>':""}<div class="wd" aria-hidden="true">${["Mo","Di","Mi","Do","Fr","Sa","So"].map(x=>`<span>${x}</span>`).join("")}</div></div>
+  <div class="${edit?"editing":""}">${s}</div>
+  <div class="legend"><span><i style="background:var(--men)"></i>Blutung</span><span><i style="border:2px dashed var(--men)"></i>Vorhergesagt</span><span><i style="border:2px solid var(--ovu)"></i>Eisprung, geschätzt</span>${Object.keys(PH).map(k=>`<span><i style="background:var(--${k});height:5px;border-radius:3px"></i>${PH[k]}</span>`).join("")}</div>`;
+  if(keep)v.scrollTop=y;
+  else{const a=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),1)/DAY,m=v.querySelector(`[data-m="${a}"]`);v.scrollTop=m.offsetTop-v.offsetTop-v.querySelector(".calhead").offsetHeight+4}
+}
+
+/* ---------- Verlauf ---------- */
+function log(){
+  const M=model(today()),done=M.cyc.filter(c=>c.real).reverse();
+  let H=`<div class="top"><h1>Verlauf</h1><button class="ico" data-act="settings" aria-label="Einstellungen">${ICON.gear}</button></div>`;
+  if(!done.length){H+=`<p class="lead">Hier erscheinen deine Zyklen, sobald du eine Periode eingetragen hast.</p><button class="btn" style="margin-top:20px" data-act="backfill">Periode nachtragen</button>`;$("#log").innerHTML=H;return}
+  H+=`<div class="stats"><div><b>${M.C} <small>Tage</small></b><span>Zykluslänge${M.own?"":" (Vorgabe)"}</span></div><div><b>${M.P} <small>Tage</small></b><span>Periode</span></div><div><b>${M.own&&M.min!==M.max?M.min+"–"+M.max:M.own?M.min:"–"}</b><span>Kürzester bis längster</span></div></div>`;
+  const mx=Math.max(...done.filter(c=>!c.odd&&!c.lost).map(c=>c.end-c.start+1),1);
+  H+=`<section class="sec"><h2>Deine Zyklen</h2><ul class="cyc">${done.map(c=>{
+    const len=c===M.cur?M.t-c.start+1:c.len;
+    const bar=c.odd||c.lost?`<p class="note">${c.lost?"Seitdem wurde nichts eingetragen.":"Ungewöhnliche Länge, vielleicht fehlt eine Periode. Zählt nicht für die Vorhersage."}</p>`:`<div class="b" aria-hidden="true">${ranges(c).map(([q,a,b])=>`<i style="background:var(--${q});width:${(b-a+1)/mx*100}%;${c===M.cur&&a>M.t?"opacity:.35":""}"></i>`).join("")}</div>`;
+    return`<li><div class="l"><b>${fY(c.start)}</b><span>${c===M.cur?`läuft, Tag ${len}`:tage(len)}</span></div>${bar}</li>`}).join("")}</ul></section>
+  <button class="btn alt" style="margin-top:12px" data-act="backfill">Frühere Perioden nachtragen</button>`;
+  $("#log").innerHTML=H;
+}
+
+/* ---------- Blätter ---------- */
+let lastFocus=null;
+function sheet(html,label){
+  if(!$(".veil"))lastFocus=document.activeElement;
+  $("#layer").innerHTML=`<div class="veil"><div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(label)}" tabindex="-1">${html}</div></div>`;
+  $("#app").inert=true;$(".sheet").focus({preventScroll:true});
+}
+function closeSheet(){const n=$("#dn");if(n)setDay(+n.dataset.n,{n:n.value});$("#layer").innerHTML="";$("#app").inert=false;draw(true);if(lastFocus&&lastFocus.isConnected)lastFocus.focus({preventScroll:true})}
+const head=t=>`<div class="top"><h2>${t}</h2><button class="ico" data-act="close" aria-label="Schließen">${ICON.x}</button></div>`;
+function daySheet(n){
+  const M=model(today()),x=at(M,n),e=db.days[iso(n)]||{};
+  const pre=x?`<p><span class="${x.ph}" style="font-weight:600">${PH[x.ph]}</span>, Zyklustag ${x.d}${x.egg?". Eisprung wahrscheinlich um diesen Tag":x.fert?". Schwangerschaft möglich":""}</p>`:"";
+  if(n>M.t){sheet(head(fLong(n))+pre+`<p class="note" style="margin:10px 0 18px">${x?INFO[x.ph]+" ":""}Vorhersagen für die Zukunft sind Schätzungen. Eintragen kannst du ab dem Tag selbst.</p><button class="btn" data-act="close">Schließen</button>`,fLong(n));return}
+  const top=$(".sheet")?$(".sheet").scrollTop:0;
+  sheet(head(fLong(n))+pre+`<div class="sec" style="margin-top:16px"><h2>Blutung</h2>${flowRow(e.f,db.days[iso(n)])}</div>
+  <div class="sec"><h2>Symptome</h2><div class="chips">${SYM.map((s,i)=>`<button data-sym="${i}" aria-pressed="${!!(e.s&&e.s.includes(s))}">${s}</button>`).join("")}</div></div>
+  <div class="sec"><h2><label for="dn">Notiz</label></h2><textarea id="dn" data-n="${n}" maxlength="1000" rows="3"></textarea></div>
+  <button class="btn" style="margin-top:18px" data-act="close">Fertig</button>`,fLong(n));
+  $(".sheet").dataset.n=n;$("#dn").value=e.n||"";$(".sheet").scrollTop=top;
+}
+const stepper=(k,l,s)=>`<div class="step"><div>${l}<small>${s}</small></div><div class="stepper"><button data-step="${k}" data-d="-1" aria-label="${l} verringern">−</button><output id="o-${k}">${db.set[k]}</output><button data-step="${k}" data-d="1" aria-label="${l} erhöhen">+</button></div></div>`;
+function settings(){
+  const M=model(today());
+  sheet(head("Einstellungen")+`<div class="sec" style="margin-top:8px"><h2>Vorhersage</h2>
+  ${M.own?`<p class="note">Zykluslänge und Periode kommen inzwischen aus deinen Einträgen (${M.C} und ${M.P} Tage). Die ersten zwei Werte gelten nur, wenn zu wenig Einträge da sind.</p>`:""}
+  ${stepper("cycle","Zykluslänge","Tage von Periode zu Periode")}${stepper("period","Dauer der Periode","Tage mit Blutung")}${stepper("luteal","Lutealphase","Tage vom Eisprung bis zur Periode. Lass 14 stehen, wenn du deinen Wert nicht kennst.")}</div>
+  <div class="sec"><h2>Daten</h2><p class="note" style="margin-bottom:12px">Alles liegt nur auf diesem Handy. Wenn du die App löschst oder das Handy wechselst, sind die Einträge weg, außer du hast sie gesichert.</p>
+  <button class="btn alt" data-act="export">Sicherung speichern</button><button class="btn alt" data-act="import">Sicherung laden</button><button class="btn alt" data-act="install">Anleitung: Auf den Home-Bildschirm</button><button class="btn warn" data-act="wipe">Alle Einträge löschen</button></div>
+  <div class="sec"><h2>Was die Vorhersage kann</h2><p class="note">Sie rechnet mit dem Durchschnitt deiner letzten Zyklen und zählt den Eisprung von der nächsten Periode zurück. Das ist eine Schätzung und kann um mehrere Tage danebenliegen.</p><p class="note">Sie eignet sich nicht zur Verhütung und nicht als Diagnose. Mit Pille oder anderer hormoneller Verhütung, in der Stillzeit und in den Wechseljahren passen die Phasen meist nicht.</p><p class="note">Bleibt deine Periode länger aus oder verändert sich dein Zyklus stark, sprich mit deiner Ärztin oder deinem Arzt.</p></div>`,"Einstellungen");
+}
+
+/* ---------- Installation ---------- */
+const UA=navigator.userAgent;
+const isAndroid=/Android/.test(UA),isIOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1);
+const standalone=()=>navigator.standalone===true||matchMedia("(display-mode: standalone)").matches;
+let way=isAndroid?"android":/CriOS/.test(UA)?"chrome":"safari";
+const inApp=/Instagram|FBAN|FBAV|Snapchat|TikTok|musical_ly|Line\//.test(UA);
+const K=(i,t)=>`<span class="key">${i?ICON[i]:""}${t}</span>`;
+const add=`<li><div>Scroll in der Liste nach unten und tippe auf ${K("plus","Zum Home-Bildschirm")}<small>Nicht zu sehen? Ganz unten auf „Aktionen bearbeiten“ oder „Mehr“ tippen.</small></div></li><li><div>Lass ${K("","Als Web-App öffnen")} eingeschaltet, falls der Schalter erscheint, und tippe auf ${K("","Hinzufügen")}</div></li><li><div>Schließ den Browser und öffne Takt ab jetzt immer über das neue Symbol</div></li>`;
+const HOW={
+  safari:`<li><div>Tippe unten auf ${K("share","Teilen")}<small>Siehst du nur drei Punkte ${ICON.dots.replace("<svg",'<svg width="16" height="16" style="vertical-align:-3px"')} neben der Adresse? Erst darauf tippen, dann auf Teilen.</small></div></li>`+add,
+  chrome:`<li><div>Tippe neben der Adresse auf ${K("share","Teilen")}</div></li>`+add,
+  android:`<li><div>Tippe in Chrome oben rechts auf ${K("vdots","Menü")}</div></li><li><div>Tippe auf ${K("","Zum Startbildschirm hinzufügen")}</div></li><li><div>Bestätige mit ${K("","Hinzufügen")} oder ${K("","Installieren")}</div></li><li><div>Öffne Takt ab jetzt immer über das neue Symbol</div></li>`
+};
+const howHTML=()=>(inApp?`<div class="tip" style="grid-template-columns:1fr"><span>Du bist gerade im Browser einer anderen App. Öffne den Link zuerst in Safari, sonst fehlt der Menüpunkt.</span></div>`:"")+`<div class="seg" style="margin-top:18px" role="group" aria-label="Browser wählen">${[["safari","Safari"],["chrome","Chrome"],["android","Android"]].map(([k,l])=>`<button data-way="${k}" aria-pressed="${way===k}">${l}</button>`).join("")}</div><ol class="how">${HOW[way]}</ol>`;
+const LOGO=(()=>{let s="";const c=["men","men","men","fol","fol","fol","ovu","lut","lut","lut","lut","lut"];for(let i=0;i<12;i++){const a=-Math.PI/2+i*Math.PI/6;s+=`<line x1="${36+19*Math.cos(a)}" y1="${36+19*Math.sin(a)}" x2="${36+30*Math.cos(a)}" y2="${36+30*Math.sin(a)}" stroke="var(--${c[i]})" stroke-width="7" stroke-linecap="round"/>`}return`<svg class="mark" viewBox="0 0 72 72" aria-hidden="true">${s}</svg>`})();
+let step=null;
+function setup(){
+  const v=$("#setup"),t=today();
+  if(step==="install"){
+    v.innerHTML=LOGO+`<h1 style="font-size:30px">Hol dir Takt auf den Home-Bildschirm</h1><p class="lead">Dann startet es wie eine normale App, und deine Einträge bleiben erhalten. Kein App Store, kein Konto, kein Abo.</p>${howHTML()}<button class="btn alt" data-act="skip">Erst mal im Browser ausprobieren</button><p class="note" style="margin-top:12px">Einträge aus dem Browser wandern nicht automatisch in die App. Am besten also zuerst installieren.</p>`;
+  }else{
+    v.innerHTML=LOGO+`<h1 style="font-size:30px">Wann hat deine letzte Periode begonnen?</h1><p class="lead">Ungefähr reicht. Alles bleibt auf deinem Handy.</p>
+    <div style="margin-top:20px"><input type="date" id="d0" aria-label="Erster Tag der letzten Periode" max="${iso(t)}" min="${iso(t-120)}"><p class="err" id="e0" hidden></p></div>
+    <div style="margin:14px 0 22px">${stepper("period","Dauer der Periode","Tage mit Blutung")}${stepper("cycle","Zykluslänge","Tage von Periode zu Periode. Lass 28 stehen, wenn du es nicht weißt.")}</div>
+    <button class="btn" data-act="start">Los geht’s</button><button class="btn alt" data-act="nodate">Weiß ich nicht mehr</button><button class="btn alt" data-act="import">Sicherung laden</button>`;
+  }
+}
+
+/* ---------- Sichern und Laden ---------- */
+async function exportData(){
+  const txt=JSON.stringify({app:"takt",...db},null,1),name=`Takt-Sicherung-${iso(today())}.json`,file=new File([txt],name,{type:"application/json"});
+  const done=()=>{db.backup=today();save();say("Sicherung gespeichert");if(!$(".veil"))draw(true)};
+  if((isIOS||isAndroid)&&navigator.canShare&&navigator.canShare({files:[file]})){
+    try{await navigator.share({files:[file]});done();return}catch(e){if(e.name==="AbortError")return}
+  }
+  const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);done();
+}
+$("#file").addEventListener("change",async e=>{
+  const f=e.target.files[0];e.target.value="";if(!f)return;
+  try{
+    const o=JSON.parse(await f.text());if(!o||typeof o.days!=="object"||o.app!=="takt")throw 0;
+    const n=clean(o),k=Object.keys(n.days).length;db.days={...db.days,...n.days};db.set=n.set;db.ready=true;save();
+    $("#layer").innerHTML="";$("#app").inert=false;step=null;sel=null;draw();say(k===1?"1 Tag geladen":k+" Tage geladen");
+  }catch(_){say("Diese Datei ist keine Takt-Sicherung. Such nach „Takt-Sicherung“ in deinen Dateien.")}
+});
+
+/* ---------- Steuerung ---------- */
+function draw(keep){
+  const su=!db.ready;if(su&&!step)step=standalone()||!(isIOS||isAndroid)&&!matchMedia("(pointer:coarse)").matches?"date":"install";
+  for(const k of["home","cal","log"])$("#"+k).hidden=su||k!==tab;
+  $("#setup").hidden=!su;$("#tabs").hidden=su;
+  if(su){setup();return}
+  document.querySelectorAll("[data-tab]").forEach(b=>b.dataset.tab===tab?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
+  ({home,cal,log})[tab](keep);
+}
+const ACT={
+  settings,close:closeSheet,export:exportData,import:()=>$("#file").click(),
+  now(){sel=today();paintRing(model(sel))},
+  edit(){edit=!edit;cal(true);if(!edit)say("Gespeichert")},
+  backfill(){edit=true;tab="cal";draw()},
+  install(){sheet(head("Auf den Home-Bildschirm")+(standalone()?'<p class="note">Du hast Takt schon installiert. Die Schritte kannst du Freundinnen zeigen.</p>':"")+howHTML()+(!standalone()&&Object.keys(db.days).length?'<p class="note">Schon etwas im Browser eingetragen? Speichere vorher in den Einstellungen eine Sicherung und lade sie danach in der App.</p>':""),"Anleitung")},
+  skip(){step="date";setup();$("#setup").scrollTop=0},
+  nodate(){db.ready=true;save();draw()},
+  start(){
+    const v=$("#d0").value,e=$("#e0"),t=today();
+    if(!v||num(v)>t||num(v)<t-120){e.textContent=!v?"Wähle ein Datum aus oder tippe auf „Weiß ich nicht mehr“.":"Das Datum muss in den letzten vier Monaten liegen.";e.hidden=false;return}
+    for(let i=0;i<db.set.period&&num(v)+i<=t;i++)setDay(num(v)+i,{f:2});
+    db.ready=true;save();sel=null;draw();
+  },
+  wipe(){sheet(head("Alle Einträge löschen?")+'<p style="margin:6px 0 18px">Das lässt sich nur mit einer Sicherung rückgängig machen.</p><button class="btn" data-act="wiped">Endgültig löschen</button><button class="btn alt" data-act="settings">Abbrechen</button>',"Löschen")},
+  wiped(){db=fresh();save();$("#layer").innerHTML="";$("#app").inert=false;tab="home";step=null;sel=null;which=0;draw();say("Alles gelöscht")}
+};
+document.addEventListener("click",e=>{
+  if(e.target.classList.contains("veil")){closeSheet();return}
+  const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+  if(d.act)return ACT[d.act]();
+  if(d.tab){edit=false;tab=d.tab;sel=null;draw();return}
+  if(d.which){which=+d.which;const v=$("#home"),y=v.scrollTop;home();v.scrollTop=y;return}
+  if(d.way){way=d.way;if($(".sheet"))ACT.install();else{const y=$("#setup").scrollTop;setup();$("#setup").scrollTop=y}return}
+  if(d.step){const k=d.step;db.set[k]=clamp(db.set[k]+ +d.d,LIM[k][0],LIM[k][1]);save();$("#o-"+k).textContent=db.set[k];return}
+  if(d.flow!==undefined){
+    const s=$(".sheet"),n=s?+s.dataset.n:today();if(s&&$("#dn"))setDay(n,{n:$("#dn").value});
+    setDay(n,{f:+d.flow});if(s)daySheet(n);else{const v=$("#home"),y=v.scrollTop;sel=null;home();v.scrollTop=y;say(+d.flow?"Blutung eingetragen":"Keine Blutung heute")}return}
+  if(d.sym!==undefined){const n=+$(".sheet").dataset.n,cur=new Set((db.days[iso(n)]||{}).s),s=SYM[d.sym];cur.has(s)?cur.delete(s):cur.add(s);setDay(n,{s:SYM.filter(x=>cur.has(x))});b.setAttribute("aria-pressed",cur.has(s));return}
+  if(d.day){const n=+d.day;if(edit&&tab==="cal"){if(n>today())return;const f=(db.days[iso(n)]||{}).f;setDay(n,{f:f>=1?0:2});cal(true)}else daySheet(n)}
+});
+document.addEventListener("input",e=>{if(e.target.id==="d0")$("#e0").hidden=true});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$(".veil"))closeSheet()});
+let shown=today();
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden){const n=$("#dn");if(n)setDay(+n.dataset.n,{n:n.value})}
+  else if(shown!==today()){shown=today();sel=null;if(!$(".veil")&&db.ready)draw()}
+});
+draw();
+try{if(isSecureContext&&/^http/.test(location.protocol))navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
+</script>
+</body>
+</html>
