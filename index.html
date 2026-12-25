@@ -113,7 +113,7 @@ svg.i{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke
 .wd{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:13px;color:var(--soft);padding:8px 0 6px}
 .month h2{font-size:18px;padding:22px 0 8px}
 .grid{display:grid;grid-template-columns:repeat(7,1fr);row-gap:5px}
-.day{position:relative;height:50px;display:flex;justify-content:center;align-items:flex-start;padding-top:4px;font-variant-numeric:tabular-nums;font-size:16px}
+.day{position:relative;height:54px;display:flex;justify-content:center;align-items:flex-start;padding-top:4px;font-variant-numeric:tabular-nums;font-size:16px}
 .day span{width:33px;height:33px;border-radius:50%;display:grid;place-items:center;border:2px solid transparent}
 .day::after{content:"";position:absolute;left:0;right:0;bottom:3px;height:4px;background:var(--c,transparent);opacity:var(--o,1)}
 .day.a::after{border-radius:4px 0 0 4px;left:3px}.day.z::after{border-radius:0 4px 4px 0;right:3px}.day.a.z::after{border-radius:4px}
@@ -139,6 +139,18 @@ svg.i{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke
 .about p+p{margin-top:8px}.about .sec{margin-top:22px}.about a{color:var(--lut-t);font-weight:600;overflow-wrap:anywhere}
 .key3{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--soft);margin-top:4px}
 .key3 span{display:inline-flex;align-items:center;gap:6px}.key3 i{width:12px;height:12px;border-radius:3px}
+.fbar{display:flex;align-items:center;gap:8px;min-height:40px;font-size:15px;font-weight:600;color:var(--lut-t);text-align:left;min-width:0}
+.fbar svg{width:19px;height:19px;flex:none}.fbar .fi{display:flex;flex-wrap:wrap;gap:2px 14px;color:var(--ink)}.fbar .fi span{display:inline-flex;align-items:center;gap:6px;overflow-wrap:anywhere}
+.frow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mk{position:absolute;left:0;right:0;top:39px;height:7px;display:flex;justify-content:center;gap:2px}
+.m0,.m1,.m2{display:inline-block;width:7px;height:7px;flex:none;background:var(--ink)}.m0{border-radius:50%}.m1{background:var(--akt-t)}.m2{background:var(--ovu-t);width:8px;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.mk .fc{opacity:.45}
+.mp,.mb{display:inline-block;width:7px;height:7px;flex:none;border:1.8px solid var(--lut-t);border-radius:50%}.mb{border-color:var(--men-t);border-radius:1px}
+.fbar .m0,.fbar .m1,.fbar .m2,.chips .m0,.chips .m1,.chips .m2,.legend .m0,.legend .m1,.legend .m2{width:11px;height:11px}.legend i.mp,.legend i.mb{width:10px;height:10px}.legend i.mb{border-radius:1px}.legend i.m1,.legend i.m2{border-radius:0}
+.flt .day:not(.hit){opacity:.62}.flt .day.ex::before{display:none}
+.chips .cnt{color:var(--soft);font-weight:400;margin-left:6px}.chips .fch{display:inline-flex;align-items:center;gap:7px}.chips .fch .cnt{margin-left:0}
+.hi{display:flex;align-items:center;gap:4px;margin-bottom:8px}.hi h2{font-size:19px}.hi button{width:40px;height:40px;margin:-8px 0;display:grid;place-items:center;border-radius:50%;color:var(--soft)}.hi button svg{width:20px;height:20px}.hi [aria-expanded=true]{color:var(--lut-t)}
+.infp{background:var(--press);border-radius:14px;padding:12px 14px;margin:0 0 14px;font-size:14.5px;line-height:1.45}.infp p+p{margin-top:8px}.infp a{color:var(--lut-t);font-weight:600}.infp .src{font-size:13px;color:var(--soft)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--soft);padding:12px 0 0}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend i{width:14px;height:14px;border-radius:50%}
@@ -221,7 +233,7 @@ select{padding-right:40px;background-image:linear-gradient(45deg,transparent 50%
 .full .how+.btn{margin-top:18px}
 .mark{width:72px;height:72px;margin-bottom:16px;display:block}
 .lead{font-size:17px;color:var(--soft);margin-top:10px}
-.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 84px);transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:14px;padding:11px 18px;font-weight:500;font-size:15px;z-index:30;max-width:88vw;text-align:center}
+.toast{box-shadow:0 0 0 2px var(--bg);position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 84px);transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:14px;padding:11px 18px;font-weight:500;font-size:15px;z-index:30;max-width:88vw;text-align:center}
 </style>
 </head>
 <body>
@@ -251,7 +263,7 @@ const tr=(d,e)=>LANG==="en"?e:d;
 /* Adresse für den Feedback-Knopf. Leer = der Mail-Knopf wird ausgeblendet */
 const MAIL="takt.information@gmail.com";
 const REPO="https://github.com/YvetteMaus/takt";
-const VER=5;
+const VER="6.1";
 const DAY=864e5;
 const num=s=>{const[y,m,d]=s.split("-").map(Number);return Date.UTC(y,m-1,d)/DAY};
 const iso=n=>new Date(n*DAY).toISOString().slice(0,10);
@@ -273,7 +285,7 @@ const LISTS={s:SYM,loc:LOC,at:AT,ex:EX};
 /* Ring, Pille, Pflaster: gerechnet wird ab dem Tag, an dem Ring, Packung oder Pflaster wirklich begonnen wurde */
 /* Farbwelten: Hintergrund hell und dunkel für die Statusleiste, dazu vier Farben für die Vorschau */
 const TH={beere:["#EFEDF5","#1B1428","#B4235A","#3E8E7E","#D98A1F","#6A5FC1"],meer:["#E7F0F4","#0E2029","#C0304F","#228A93","#D08A1E","#3D62B8"],wald:["#EBF1E8","#121E16","#B33A3A","#288E6D","#C98A12","#6A6BB5"],honig:["#F7EFDF","#211908","#B02A48","#308C7A","#CF8412","#7A5CB0"],grau:["#EFF0F1","#151719","#A8324E","#278B84","#C08422","#5F68AE"]};
-let fShort,fLong,fMid,fMonth,fY,fMS,fMon,WHY,TN,CP,CF,CO,CM,SL,ONES,HELP,IMP,METH,HINT,PACK,SCHEME,PH,INFO,FL,FLN;
+let fShort,fLong,fMid,fMonth,fY,fMS,fMon,WHY,TN,TYP,CP,CF,CO,CM,SL,ONES,HELP,IMP,METH,HINT,PACK,SCHEME,PH,INFO,FL,FLN;
 function texts(){
   fShort=F({day:"numeric",month:"short"}),fLong=F({weekday:"long",day:"numeric",month:"long"}),fMid=F({weekday:"short",day:"numeric",month:"short"}),fMonth=F({month:"long",year:"numeric"}),fY=F({day:"numeric",month:"short",year:"numeric"}),fMS=F({month:"short"}),fMon=n=>fMS(n).replace(".","");
   CP=[tr("Tief","Low"),tr("Mittel","Medium"),tr("Hoch","High")],CF=[tr("Fest","Firm"),tr("Mittel","Medium"),tr("Weich","Soft")],CO=[tr("Geschlossen","Closed"),tr("Leicht offen","Slightly open"),tr("Offen","Open")],CM=[tr("Trocken","Dry"),tr("Feucht","Damp"),tr("Cremig","Creamy"),tr("Spinnbar, wie Eiweiß","Stretchy, like egg white")];
@@ -310,18 +322,26 @@ function texts(){
   FLN={.5:tr("Schmierblutung","spotting"),1:tr("leicht","light"),2:tr("mittel","medium"),3:tr("stark","heavy")};
   WHY={preg:tr("Schwangerschaft","Pregnancy"),nurse:tr("Stillzeit","Breastfeeding"),meno:tr("Wechseljahre","Menopause"),stop:tr("Hormone abgesetzt","Stopped hormones"),other:tr("Anderer Grund","Other reason")};
   TN={beere:tr("Beere","Berry"),meer:tr("Meer","Sea"),wald:tr("Wald","Forest"),honig:tr("Honig","Honey"),grau:tr("Grau","Grey")};
+  TYP={
+  blut:{t:[tr("Eine Periode dauert meist 2 bis 7 Tage, im Schnitt 5. Am stärksten ist sie oft in den ersten beiden Tagen.","A period usually lasts 2 to 7 days, 5 on average. It’s often heaviest on the first two days."),tr("Lass es abklären, wenn du Binde oder Tampon alle ein bis zwei Stunden wechseln musst, viele dicke Klumpen dabei sind, die Blutung länger als sieben Tage dauert oder dich im Alltag einschränkt. Das gilt auch für Blutungen zwischen den Perioden oder nach dem Sex. Mit hormoneller Verhütung kommen Schmierblutungen häufiger vor, frag in der Praxis nach, wenn sie dich verunsichern.","See a doctor if you have to change your pad or tampon every one to two hours, pass many thick clots, bleed for more than seven days or feel limited in daily life. The same goes for bleeding between periods or after sex. Spotting is more common with hormonal contraception. Ask your doctor if it worries you.")],q:[["gesund.bund.de",tr("https://gesund.bund.de/starke-regelblutung","https://gesund.bund.de/en/starke-regelblutung")],["NHS","https://www.nhs.uk/conditions/heavy-periods/"]]},
+  zyk:{t:[tr("Zyklen von 21 bis 35 Tagen gelten als normal, im Schnitt sind es etwa 28. In der Pubertät, vor den Wechseljahren und nach einem Wechsel der Verhütung sind sie oft unregelmäßiger.","Cycles of 21 to 35 days are considered normal, and the average is about 28. They’re often less regular during puberty, before menopause and after changing contraception."),tr("Lass es abklären, wenn deine Zyklen dauerhaft kürzer oder länger sind oder deine Periode ausbleibt. Könnte eine Schwangerschaft der Grund sein, mach zuerst einen Test.","See a doctor if your cycles stay shorter or longer than that, or if your period stops. If pregnancy could be the reason, take a test first.")],q:[["NHS","https://www.nhs.uk/conditions/periods/period-problems/"]]},
+  pain:{t:[tr("Schmerzen während der Periode sind häufig. Bei etwa einer von zehn Personen, die menstruieren, sind sie so stark, dass der Alltag jeden Monat ein bis drei Tage lang nicht wie gewohnt klappt.","Pain during your period is common. For about one in ten people who menstruate, it’s so strong that they can’t go about daily life as usual for one to three days each month."),tr("Das musst du nicht einfach aushalten. Lass es abklären, wenn die Schmerzen sehr stark sind, mit der Zeit zunehmen oder auch außerhalb der Periode auftreten. Dahinter kann zum Beispiel Endometriose stecken, typisch dafür sind Unterbauchschmerzen und Schmerzen beim oder nach dem Sex.","You don’t have to just put up with it. See a doctor if the pain is very strong, gets worse over time or also happens outside your period. One possible cause is endometriosis. Typical signs are pain in the lower abdomen and pain during or after sex.")],q:[[tr("Regelschmerzen, gesund.bund.de","Menstrual cramps, gesund.bund.de"),tr("https://gesund.bund.de/regelschmerzen","https://gesund.bund.de/en/regelschmerzen")],[tr("Endometriose, gesund.bund.de","Endometriosis, gesund.bund.de"),tr("https://gesund.bund.de/endometriose","https://gesund.bund.de/en/endometriose")]]},
+  pms:{t:[tr("PMS steht für prämenstruelles Syndrom. Die Beschwerden beginnen einige Tage bis zwei Wochen vor der Periode und lassen nach, sobald die Blutung einsetzt. Typisch sind zum Beispiel Stimmungsschwankungen, Reizbarkeit, Erschöpfung, Brustspannen, Kopfschmerzen und mehr Appetit.","PMS stands for premenstrual syndrome. Symptoms start a few days to two weeks before your period and ease once bleeding begins. Typical examples are mood swings, irritability, exhaustion, breast tenderness, headaches and increased appetite."),tr("Etwa 20 bis 40 von 100 belastet das spürbar im Alltag. 3 bis 8 von 100 haben die schwere Form PMDS, bei der vor allem die Psyche leidet. Belastet es dich, sprich es ärztlich an. Einträge über zwei bis drei Monate helfen dabei. In einer akuten Krise erreichst du die Telefonseelsorge unter 0800 1110111, im Notfall 112.","For about 20 to 40 in 100 people, it noticeably affects daily life. 3 to 8 in 100 have the severe form, PMDD, which mainly affects mental health. If it’s a burden for you, talk to a doctor. Entries over two to three months help with that. In an acute crisis, in Germany you can call the Telefonseelsorge on 0800 1110111, in an emergency 112.")],q:[["gesund.bund.de",tr("https://gesund.bund.de/praemenstruelles-syndrom-pms","https://gesund.bund.de/en/praemenstruelles-syndrom-pms")]]},
+  temp:{t:[tr("Nach dem Eisprung steigt die Temperatur leicht und bleibt bis zur nächsten Periode erhöht. Liegen drei Werte in Folge über den sechs davor und beträgt der Anstieg mindestens 0,2 °C, hat der Eisprung sehr wahrscheinlich stattgefunden.","After ovulation your temperature rises slightly and stays higher until your next period. If three readings in a row are above the six before and the rise is at least 0.2 °C, ovulation has very likely happened."),tr("Miss vor dem Aufstehen und in einem Zyklus immer an derselben Stelle. Krankheit, andere Messzeiten und eine andere Messstelle verfälschen den Wert.","Measure before getting up, and in the same place on your body throughout a cycle. Illness, a different time or a different place will distort the reading.")],q:[[tr("gesundheit.gv.at","gesundheit.gv.at, in German"),"https://www.gesundheit.gv.at/leben/sexualitaet/verhuetung/verhuetungsmittel-methoden/natuerliche-methoden-verhuetung.html"]]},
+  zerv:{t:[tr("Zu Beginn des Zyklus fühlt sich der Eingang der Vagina meist trocken an. Vor dem Eisprung wird der Zervixschleim dünnflüssig, klar und dehnbar, danach schnell zäh und trüber. Rund um den Eisprung ist die Zervix etwas geöffnet.","At the start of the cycle, the entrance to the vagina usually feels dry. Before ovulation, cervical mucus becomes thin, clear and stretchy, and afterwards it quickly turns thick and cloudier. Around ovulation the cervix is slightly open."),tr("Lass es abklären, wenn sich Farbe, Geruch oder Beschaffenheit ungewohnt verändern, es juckt oder brennt oder das Wasserlassen wehtut.","See a doctor if the colour, smell or texture changes in an unusual way, if it itches or burns, or if it hurts to pee.")],q:[[tr("gesundheit.gv.at","gesundheit.gv.at, in German"),"https://www.gesundheit.gv.at/leben/sexualitaet/verhuetung/verhuetungsmittel-methoden/natuerliche-methoden-verhuetung.html"],["NHS","https://www.nhs.uk/symptoms/vaginal-discharge"]]},
+  schlaf:{t:[tr("Erwachsene schlafen im Schnitt etwa sieben Stunden, Jugendliche etwa acht. Wie viel du brauchst, ist aber verschieden. Bis zu einer halben Stunde zum Einschlafen ist normal.","Adults sleep about seven hours on average, teenagers about eight, but everyone’s needs differ. Taking up to half an hour to fall asleep is normal."),tr("Lass es abklären, wenn du länger als einen Monat in mehr als drei Nächten pro Woche schlecht schläfst und dich das belastet.","See a doctor if you’ve slept badly more than three nights a week for over a month and it’s affecting you.")],q:[["gesund.bund.de",tr("https://gesund.bund.de/schlafstoerungen","https://gesund.bund.de/en/schlafstoerungen")]]}};
 }
 texts();
 const DE_EN={"Krämpfe": "Cramps", "Kopfschmerzen": "Headache", "Rückenschmerzen": "Back pain", "Brustspannen": "Breast tenderness", "Blähbauch": "Bloating", "Pickel": "Acne", "Müde": "Tired", "Gereizt": "Irritable", "Traurig": "Sad", "Gute Laune": "Good mood", "Heißhunger": "Cravings", "Lust auf Sex": "High sex drive", "Unterbauch links": "Lower abdomen, left", "Unterbauch Mitte": "Lower abdomen, centre", "Unterbauch rechts": "Lower abdomen, right", "Beckenboden": "Pelvic floor", "Unterer Rücken": "Lower back", "Steißbein": "Tailbone", "Beine": "Legs", "Schulter": "Shoulder", "Brustkorb": "Chest", "Beim Stuhlgang": "During bowel movements", "Beim Wasserlassen": "When urinating", "Beim Sex": "During sex", "Nach dem Sex": "After sex", "Durchfall": "Diarrhoea", "Verstopfung": "Constipation", "Übelkeit": "Nausea", "Erschöpfung": "Exhaustion", "Blut im Stuhl": "Blood in stool", "Blut im Urin": "Blood in urine", "Stärkere Schmerzen": "Stronger pain", "Schlecht geschlafen": "Slept badly"};
 const dn=x=>LANG==="en"?DE_EN[x]||x:x;
 const hint=m=>m?HINT[m]||HINT[METH[m][1]]:"";
 const LIM={cycle:[20,45,28],period:[2,10,5],luteal:[10,16,14]};
-const fresh=()=>({v:5,days:{},set:{cycle:28,period:5,luteal:14},meth:[],diary:false,nfp:false,sleep:false,own:[],lang:"",rep:{name:"",q:""},ready:false,backup:0,seen:0,pause:[],theme:"beere"});
+const fresh=()=>({v:6,days:{},set:{cycle:28,period:5,luteal:14},meth:[],diary:false,nfp:false,sleep:false,own:[],lang:"",rep:{name:"",q:""},ready:false,backup:0,seen:0,pause:[],theme:"beere"});
 /* Eigene Symptome: freier Text, wird überall maskiert ausgegeben */
 const name1=x=>typeof x==="string"?x.replace(/[\u0000-\u001f\u007f]/g," ").replace(/\s+/g," ").trim().slice(0,30).trim():"";
 const names=a=>{const r=[];if(Array.isArray(a))for(const x of a){const n=name1(x);if(n&&!r.some(y=>y.toLowerCase()===n.toLowerCase()))r.push(n)}return r.slice(0,60)};
 const KNOWN=["f","s","n","p","pain","loc","at","ex","med","help","imp","r","temp","tx","cp","cf","co","cm","own","sl","sh"],isDate=k=>typeof k==="string"&&/^\d{4}-\d\d-\d\d$/.test(k)&&!isNaN(num(k))&&iso(num(k))===k;
-let canSave=true;
+let canSave=true,lastRaw=null;
 function clean(o){
   const r=fresh();if(!o||typeof o!=="object")return r;
   for(const[k,v]of Object.entries(o.days||{})){
@@ -359,11 +379,11 @@ function clean(o){
 function stash(raw,v){try{const k=KEY+".alt"+v;localStorage.setItem(k,raw);if(v!=="x")Object.keys(localStorage).filter(q=>q.startsWith(KEY+".alt")&&q!==k&&q!==KEY+".altx").forEach(q=>localStorage.removeItem(q))}catch(e){}}
 function load(){
   let raw=null;try{raw=localStorage.getItem(KEY)}catch(e){}
-  if(!raw)return fresh();
+  lastRaw=raw;if(!raw)return fresh();
   try{const o=JSON.parse(raw),c=clean(o),v=Number(o.v)||1;if(v<c.v||Object.keys(o.days||{}).length!==Object.keys(c.days).length)stash(raw,v);return c}
   catch(e){stash(raw,"x");return fresh()}
 }
-function save(){try{localStorage.setItem(KEY,JSON.stringify(db));canSave=true}catch(e){canSave=false;say(tr("Speichern klappt hier nicht. Öffne die App über den Home-Bildschirm.","Saving doesn’t work here. Open the app from your Home Screen."))}}
+function save(){try{const x=JSON.stringify(db);localStorage.setItem(KEY,x);lastRaw=x;canSave=true}catch(e){canSave=false;say(tr("Speichern klappt hier nicht. Öffne die App über den Home-Bildschirm.","Saving doesn’t work here. Open the app from your Home Screen."),true)}}
 try{localStorage.setItem(KEY+".t","1");localStorage.removeItem(KEY+".t")}catch(e){canSave=false}
 let db=load();
 /* Wer schon Einträge hat, bleibt bei Deutsch, sonst entscheidet die Sprache des Handys */
@@ -371,6 +391,7 @@ function statics(){document.documentElement.lang=LANG;document.querySelectorAll(
 function startLang(){LANG=db.lang||(db.ready||Object.keys(db.days).length||/^de/i.test(navigator.language||"")?"de":"en");db.lang=LANG;texts();statics()}
 startLang();
 const langSeg=()=>`<div class="seg" role="group" aria-label="Sprache / Language">${[["de","Deutsch"],["en","English"]].map(([k,l])=>`<button data-lang="${k}" lang="${k}" aria-pressed="${LANG===k}">${l}</button>`).join("")}</div>`;
+const relang=()=>{if(db.lang&&db.lang!==LANG)startLang();else db.lang=LANG};
 function paint(){document.documentElement.dataset.theme=db.theme;document.querySelectorAll('meta[name="theme-color"]').forEach((m,i)=>m.content=TH[db.theme][i])}
 paint();
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
@@ -486,40 +507,72 @@ function patterns(M){
   const use=M.cyc.filter(c=>{if(!c.done||c.odd||c.pz||c.mode==="off")return false;let k=0;for(let n=c.start;n<=c.end;n++)if(has(ent(n)))k++;return k>=2}).slice(-6),R={n:use.length,list:[]};
   if(use.length<3)return R;
   const own=new Map();for(const c of use)for(let n=c.start;n<=c.end;n++)for(const x of ent(n).own||[])own.set(x.toLowerCase(),x);
-  const it=[...SYM.map(x=>[x,e=>!!e.s&&e.s.includes(x)]),...EX.slice(0,4).map(x=>[x,e=>!!e.ex&&e.ex.includes(x)]),...[...own].map(([k,x])=>[x,e=>!!e.own&&e.own.some(y=>y.toLowerCase()===k),1]),["Stärkere Schmerzen",e=>e.pain>=4],["Schlecht geschlafen",e=>e.sl===0]];
+  const it=[...SYM.map(x=>[x,e=>!!e.s&&e.s.includes(x),0,"s:"+x]),...EX.slice(0,4).map(x=>[x,e=>!!e.ex&&e.ex.includes(x),0,"ex:"+x]),...[...own].map(([k,x])=>[x,e=>!!e.own&&e.own.some(y=>y.toLowerCase()===k),1,"own:"+k]),["Stärkere Schmerzen",e=>e.pain>=4,0,"x:pain4"],["Schlecht geschlafen",e=>e.sl===0,0,"x:sl0"]];
   const win=c=>{const L=c.len,w={per:[1,c.p],pre:[Math.max(L-6,c.p+1),L]};if(c.mode==="full"){w.ovu=[c.ov-2,c.ov+1];w.post=[c.p+1,Math.min(c.p+6,c.ov-3)]}return w};
-  for(const[l,f,own]of it){
+  for(const[l,f,own,key]of it){
     const H=use.map(c=>{const a=[];for(let d=1;d<=c.len;d++)if(f(ent(c.start+d-1)))a.push(d);return a}),tot=H.reduce((a,x)=>a+x.length,0);if(tot<3)continue;
     let best=null;
     for(const w of["pre","per","ovu","post"]){
-      let days=0,all=0,hit=0,cy=0,nc=0;const off=[];
+      let days=0,all=0,hit=0,cy=0,nc=0;const off=[],dur=[];
       use.forEach((c,i)=>{all+=c.len;const W=win(c)[w];if(!W||W[1]<W[0])return;nc++;days+=W[1]-W[0]+1;const a=H[i].filter(d=>d>=W[0]&&d<=W[1]);hit+=a.length;
-        if(a.length){cy++;off.push(w==="pre"?c.len-a[0]+1:w==="per"?a[0]:w==="ovu"?a[0]-c.ov:a[0]-c.p)}});
+        if(a.length){cy++;dur.push(a.length);off.push(w==="pre"?c.len-a[0]+1:w==="per"?a[0]:w==="ovu"?a[0]-c.ov:a[0]-c.p)}});
       if(nc<3||cy<3||cy/nc<.6)continue;
       const p=days/all,z=(hit-tot*p)/Math.sqrt(tot*p*(1-p)),ri=hit/days,ro=(tot-hit)/Math.max(1,all-days);
       if(z<2.6||ri<2*ro)continue;
-      const q={l,own,w,cy,nc,m:med(off),z:z*cy/nc};if(!best||q.z>best.z)best=q;
+      const q={l,own,key,w,cy,nc,m:med(off),du:med(dur),z:z*cy/nc};if(!best||q.z>best.z)best=q;
     }
     if(best)R.list.push(best);
   }
   R.list.sort((a,b)=>b.z-a.z);
-  /* nächster Zeitpunkt */
-  if(!M.off&&!M.pz&&M.cur&&!M.cur.lost)for(const q of R.list)for(const c of M.cyc.slice(M.cyc.indexOf(M.cur))){
+  for(const q of R.list)q.next=occ(M,q).find(n=>n>=M.t);
+  return R;
+}
+/* Erster Tag jedes kommenden Zeitfensters. Bei Ring, Pille und Pflaster zählt die erwartete Blutung in der Pause */
+function occ(M,q){
+  const R=[];if(M.off||M.pz)return R;
+  if(M.pk){if(q.w==="pre"||q.w==="per")for(const c of M.packs)if(c.end>=M.t&&c.out<=c.end)R.push(q.w==="pre"?c.out+2-q.m:c.out+1+q.m);return R}
+  if(!M.cur||M.cur.lost)return R;
+  for(const c of M.cyc.slice(M.cyc.indexOf(M.cur))){
     if((q.w==="ovu"||q.w==="post")&&c.mode!=="full")break;
-    const n=q.w==="pre"?c.end+1-q.m:q.w==="per"?c.start+q.m-1:q.w==="ovu"?c.start+c.ov-1+q.m:c.start+c.p-1+q.m;
-    if(n>=M.t){q.next=n;break}
+    R.push(q.w==="pre"?c.end+1-q.m:q.w==="per"?c.start+q.m-1:q.w==="ovu"?c.start+c.ov-1+q.m:c.start+c.p-1+q.m);
   }
   return R;
 }
+/* Muster auf Kalendertage verteilen: Tag -> Muster, die dort üblich sind */
+function forecast(M){
+  const F=new Map();for(const q of patterns(M).list)for(const s of occ(M,q))for(let i=0;i<(q.w==="pre"?Math.min(q.du,q.m):q.du);i++){const n=s+i;if(n>=M.t&&n<=M.t+400){if(!F.has(n))F.set(n,[]);F.get(n).push(q)}}
+  return F;
+}
+const POS=["Gute Laune","Lust auf Sex"],isPos=q=>!q.own&&POS.includes(q.l);
 const patText=(q,W)=>tr(`in ${q.cy} von ${q.nc} Zyklen ${q.w==="pre"?`in den Tagen vor der ${W}, meist ab ${q.m===1?"dem Tag":tagen(q.m)} davor`:q.w==="per"?`während der ${W}, meist ab dem ${q.m}. Tag`:q.w==="ovu"?"rund um den geschätzten Eisprung":`in der Woche nach der ${W}`}`,`in ${q.cy} of ${q.nc} cycles ${q.w==="pre"?`in the days before your ${W.toLowerCase()}, usually starting ${q.m===1?"the day":tagen(q.m)} before`:q.w==="per"?`during your ${W.toLowerCase()}, usually from day ${q.m}`:q.w==="ovu"?"around the estimated ovulation":`in the week after your ${W.toLowerCase()}`}`);
 const plab=q=>q.own?q.l:dn(q.l);
 const PC={pre:"lut",per:"men",ovu:"ovu",post:"fol"};
 const patList=(a,W)=>`<ul class="phases">${a.map(q=>`<li><span class="bar" style="background:var(--${PC[q.w]})"></span><strong>${esc(plab(q))}</strong><span class="when">${q.next?(tr("etwa","around")+" ")+fShort(q.next):""}</span><small>${patText(q,W).replace(/^i/,"I")}</small></li>`).join("")}</ul>`;
 
+/* ---------- Filter im Kalender ---------- */
+let fl=[];
+const MK=["m0","m1","m2"];
+function fItems(){
+  const D=Object.values(db.days),own=new Map();for(const x of[...db.own,...D.flatMap(e=>e.own||[])])own.set(x.toLowerCase(),x);
+  const L=[["x:pain4",tr("Stärkere Schmerzen, ab 4","Stronger pain, 4 or more"),e=>e.pain>=4],["x:pain",tr("Schmerzen","Pain"),e=>e.pain>0],["x:med",tr("Schmerzmittel","Painkillers"),e=>!!e.med],["x:sl0",dn("Schlecht geschlafen"),e=>e.sl===0],["x:spot",tr("Schmierblutung","Spotting"),e=>e.f===.5],["x:n",tr("Notiz","Note"),e=>!!e.n]];
+  for(const q in LISTS)for(const x of LISTS[q])L.push([q+":"+x,q==="at"?tr("Schmerzen ","Pain ")+low(dn(x)):dn(x),e=>!!e[q]&&e[q].includes(x)]);
+  for(const[k,x]of own)L.push(["own:"+k,x,e=>!!e.own&&e.own.some(y=>y.toLowerCase()===k)]);
+  return L.map(([k,l,f])=>({k,l,f,n:D.filter(f).length})).filter(x=>x.n).sort((a,b)=>b.n-a.n);
+}
+function filterSheet(){
+  const I=fItems(),y=$(".sheet")?$(".sheet").scrollTop:0;
+  sheet(head(tr("Im Kalender zeigen","Show in calendar"))+(I.length?`<p>${tr("Wähle bis zu drei. Der Kalender markiert dann alle passenden Tage. Die Zahl zeigt, an wie vielen Tagen du es eingetragen hast.","Choose up to three. The calendar will then mark every matching day. The number shows on how many days you’ve logged it.")}</p><div class="chips" style="margin-top:14px">${I.map(x=>{const i=fl.indexOf(x.k);return`<button class="fch" data-fl="${esc(x.k)}" aria-pressed="${i>=0}">${i>=0?`<i class="${MK[i]}" aria-hidden="true"></i>`:""}${esc(x.l)}<span class="cnt">${x.n}</span></button>`}).join("")}</div><button class="btn" style="margin-top:20px" data-act="close">${tr("Fertig","Done")}</button>${fl.length?('<button class="btn alt" data-act="flclear">'+tr("Filter löschen","Clear filter")+'</button>'):""}`:('<p>'+tr("Sobald du Symptome eingetragen hast, kannst du sie hier auswählen.","Once you’ve logged symptoms, you can choose them here.")+'</p>')),tr("Im Kalender zeigen","Show in calendar"));
+  $(".sheet").scrollTop=y;
+}
+
+/* ---------- Erklärtexte ---------- */
+let infO=new Set();
+const hinf=(h,k)=>`<div class="hi">${h}<button data-inf="${k}" aria-expanded="${infO.has(k)}" aria-label="${tr("Was ist typisch?","What’s typical?")}">${ICON.info}</button></div><div class="infp" data-p="${k}" ${infO.has(k)?"":"hidden"}>${TYP[k].t.map(x=>`<p>${x}</p>`).join("")}<p class="src">${TYP[k].q.length>1?tr("Quellen","Sources"):tr("Quelle","Source")}: ${TYP[k].q.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join(", ")}</p></div>`;
+
 /* ---------- Hilfen ---------- */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let sayT;function say(m){const e=$("#say");e.innerHTML='<div class="toast"></div>';e.firstChild.textContent=m;clearTimeout(sayT);sayT=setTimeout(()=>e.innerHTML="",3200)}
+let sayT,errAt=0;function say(m,err){if(err)errAt=Date.now();else if(Date.now()-errAt<400)return;const e=$("#say");e.innerHTML='<div class="toast"></div>';e.firstChild.textContent=m;clearTimeout(sayT);sayT=setTimeout(()=>e.innerHTML="",3200)}
 const ICON={
   share:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14.5V3M8 6.5 12 2.8l4 3.7M7.5 10H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1.5"/></svg>',
   plus:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg>',
@@ -529,6 +582,7 @@ const ICON={
   bk:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
   go:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',
   info:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11.2V16.5M12 7.6v.1"/></svg>',
+  funnel:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>',
   x:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>'
 };
 const hasMore=e=>!!(e.s||e.n||e.pain!==undefined||e.loc||e.at||e.ex||e.med||e.imp||e.own||e.sl!==undefined||e.sh!==undefined||Object.keys(ONES).some(q=>e[q]!==undefined));
@@ -618,7 +672,7 @@ function home(){
   else if(Object.keys(db.days).length>25&&t-db.backup>90)H+=`<div class="tip"><span>${tr("Zeit für eine Sicherung, falls du mal das Handy wechselst.","Time for a backup, in case you change phones.")}</span><button data-act="export">${tr("Sichern","Back up")}</button></div>`;
   if(M.pz)H+=`<div class="tip"><span>${tr("Pausiert seit "+dot(fShort(num(M.pz.from))),"Paused since "+fShort(num(M.pz.from))+".")}</span><button data-act="pause">${tr("Ändern","Change")}</button></div>`;
   else if(M.mode==="wd"&&!M.pk)H+=`<div class="tip"><span>${PACK[methAt(t).m].ask} ${tr("Dann zeigt Takt dir","Takt will then show")} ${tr(PACK[methAt(t).m].ph,PACK[methAt(t).m].ph.toLowerCase())} ${tr("und Wechseltage.","and change days.")}</span><button data-act="meth">${tr("Eintragen","Add")}</button></div>`;
-  if(canSave&&db.seen<5&&(M.pz||M.mode!=="wd"||M.pk))H+=`<div class="tip"><span>${db.seen<4?tr("Neu: eigene Symptome, Schlaf, deine Muster, Grafiken, Farben und Englisch.","New: custom symptoms, sleep, your patterns, charts, colours and English."):tr("Neu: Pause für die Vorhersage, Grafiken im Verlauf, Farben und Feedback.","New: pause predictions, charts in History, colours and feedback.")}</span><button data-act="news">${tr("Ansehen","Show")}</button></div>`;
+  if(canSave&&db.seen<6&&(M.pz||M.mode!=="wd"||M.pk))H+=`<div class="tip"><span>${db.seen<4?tr("Neu: eigene Symptome, Schlaf, deine Muster, Grafiken, Farben und Englisch.","New: custom symptoms, sleep, your patterns, charts, colours and English."):db.seen<5?tr("Neu: Pause für die Vorhersage, Grafiken, Farben und ein Filter im Kalender.","New: pause predictions, charts, colours and a calendar filter."):tr("Neu im Kalender: nach Symptomen filtern und sehen, wann PMS kommen könnte.","New in the calendar: filter by symptom and see when PMS might come.")}</span><button data-act="news">${tr("Ansehen","Show")}</button></div>`;
   if(ok){
     H+=`<div class="ring" id="ring" role="slider" tabindex="0" aria-label="${tr("Tag im Zyklus","Day of the cycle")}" aria-valuemin="1" aria-valuemax="${c.end-c.start+1}"></div><button class="back" data-act="now">${tr("Zurück zu heute","Back to today")}</button>`+packHTML(M,e);
   }
@@ -667,7 +721,11 @@ function dayCell(M,n){
   if(e.p&&!(e.f>=1)){k.push("f1");l+=tr(", als Periode eingetragen",", logged as period")}
   else if(e.f===.5){k.push("sp");l+=tr(", Schmierblutung",", spotting")}else if(e.f){k.push("f"+e.f);l+=(tr(", Blutung",", bleeding")+" ")+["",tr("leicht","light"),tr("mittel","medium"),tr("stark","heavy")][e.f]}
   if(hasMore(e)){k.push("ex");l+=tr(", Eintrag vorhanden",", has an entry")}
-  return`<button class="${k.join(" ")}" data-day="${n}" aria-label="${l}"><span>${new Date(n*DAY).getUTCDate()}</span></button>`;
+  let mk="";const F=n>M.t||n===M.t&&!hasMore(e)?M.fc&&M.fc.get(n)||[]:[];
+  if(M.fl.length)M.fl.forEach((x,i)=>{const now=db.days[iso(n)]&&x.f(e),fut=!now&&F.some(q=>q.key===x.k);if(now||fut){mk+=`<i class="${MK[i]}${fut?" fc":""}"></i>`;l+=", "+x.l+(fut?tr(" möglich"," possible"):"")}});
+  else{const N=F.filter(q=>!isPos(q));if(N.some(q=>q.w==="pre")){mk+='<i class="mp"></i>';l+=tr(", PMS möglich",", PMS possible")}if(N.some(q=>q.w!=="pre")){mk+='<i class="mb"></i>';l+=tr(", Beschwerden möglich",", symptoms possible")}}
+  if(mk&&M.fl.length)k.push("hit");
+  return`<button class="${k.join(" ")}" data-day="${n}" aria-label="${esc(l)}"><span>${new Date(n*DAY).getUTCDate()}</span>${mk?`<em class="mk">${mk}</em>`:""}</button>`;
 }
 function monthHTML(M,y,m,i){
   const a=Date.UTC(y,m,1)/DAY,b=Date.UTC(y,m+1,1)/DAY,off=(new Date(a*DAY).getUTCDay()+6)%7;let s="";
@@ -678,12 +736,13 @@ function monthHTML(M,y,m,i){
 }
 function cal(keep){
   const t=today(),M=model(t),nat=M.cyc.some(c=>c.mode==="full"||c.mode==="iud")||!M.cyc.length&&!M.packs.length,hor=M.cyc.some(c=>c.mode==="wd"||c.mode==="off"),v=$("#cal"),y=v.scrollTop,d=new Date(t*DAY);let s="";
+  const FI=fItems();M.fl=fl.map(k=>FI.find(x=>x.k===k)).filter(Boolean);fl=M.fl.map(x=>x.k);M.fc=forecast(M);const fcN=[...M.fc.values()].flat().filter(q=>!isPos(q)),fon=M.fl.length>0;
   const first=Math.min(...Object.keys(db.days).map(num),t);const f=new Date(first*DAY);
   const back=Math.max(12,(d.getUTCFullYear()-f.getUTCFullYear())*12+d.getUTCMonth()-f.getUTCMonth());
   for(let i=-back;i<=(M.off||M.pz?3:12);i++)s+=monthHTML(M,d.getUTCFullYear(),d.getUTCMonth()+i,i);
-  v.innerHTML=`<div class="calhead"><div class="row"><h1>${tr("Kalender","Calendar")}</h1><button class="pill" data-act="edit" aria-pressed="${edit}">${edit?tr("Fertig","Done"):M.off||M.mode==="wd"?tr("Blutung nachtragen","Add past bleeding"):tr("Periode nachtragen","Add past period")}</button></div>${edit?`<p class="note">${M.mode==="iud"?tr("Tippe alle Tage an, an denen du deine Periode hattest, auch ohne sichtbare Blutung.","Tap every day you had your period, even without visible bleeding."):tr("Tippe alle Tage an, an denen du geblutet hast.","Tap every day you bled.")}</p>`:""}<div class="wd" aria-hidden="true">${tr(["Mo","Di","Mi","Do","Fr","Sa","So"],["Mo","Tu","We","Th","Fr","Sa","Su"]).map(x=>`<span>${x}</span>`).join("")}</div></div>
-  <div class="${edit?"editing":""}">${s}</div>
-  <div class="legend"><span><i style="background:var(--men)"></i>${tr("Blutung","Bleeding")}</span><span><i style="border:2px dashed var(--men)"></i>${tr("Vorhergesagt","Predicted")}</span>${nat?('<span><i style="border:2px solid var(--ovu)"></i>'+tr("Eisprung, geschätzt","Ovulation, estimated")+'</span>'):""}${(M.packs.length?`<span><i style="border:2px solid var(--akt)"></i>${tr("Wechseltag","Change day")}</span>${["akt","pau"].map(q=>`<span><i style="background:var(--${q});height:5px;border-radius:3px"></i>${pn(q,M.packs[M.packs.length-1])}</span>`).join("")}`:"")+Object.keys(PH).filter(k=>PH[k]&&(k==="men"||(k==="rest"?hor&&!M.pk:nat))).map(k=>`<span><i style="background:var(--${k});height:5px;border-radius:3px"></i>${PH[k]}</span>`).join("")}</div>`;
+  v.innerHTML=`<div class="calhead"><div class="row"><h1>${tr("Kalender","Calendar")}</h1><button class="pill" data-act="edit" aria-pressed="${edit}">${edit?tr("Fertig","Done"):M.off||M.mode==="wd"?tr("Blutung nachtragen","Add past bleeding"):tr("Periode nachtragen","Add past period")}</button></div>${edit?`<p class="note">${M.mode==="iud"?tr("Tippe alle Tage an, an denen du deine Periode hattest, auch ohne sichtbare Blutung.","Tap every day you had your period, even without visible bleeding."):tr("Tippe alle Tage an, an denen du geblutet hast.","Tap every day you bled.")}</p>`:FI.length?`<div class="frow"><button class="fbar" data-act="filter">${ICON.funnel}${fon?`<span class="fi">${M.fl.map((x,i)=>`<span><i class="${MK[i]}" aria-hidden="true"></i>${esc(x.l)}</span>`).join("")}</span>`:tr("Nach Symptomen filtern","Filter by symptom")}</button>${fon?`<button class="ico" style="margin:0 -10px 0 0" data-act="flclear" aria-label="${tr("Filter löschen","Clear filter")}">${ICON.x}</button>`:""}</div>`:""}<div class="wd" aria-hidden="true">${tr(["Mo","Di","Mi","Do","Fr","Sa","So"],["Mo","Tu","We","Th","Fr","Sa","Su"]).map(x=>`<span>${x}</span>`).join("")}</div></div>
+  <div class="${edit?"editing":fon?"flt":""}">${s}</div>
+  <div class="legend"><span><i style="background:var(--men)"></i>${tr("Blutung","Bleeding")}</span><span><i style="border:2px dashed var(--men)"></i>${tr("Vorhergesagt","Predicted")}</span>${fon?(M.fl.some(x=>fcN.concat([...M.fc.values()].flat()).some(q=>q.key===x.k))?`<span><i class="m0" style="opacity:.45"></i>${tr("Blass: möglich laut deinen Mustern","Faded: possible, based on your patterns")}</span>`:""):(fcN.some(q=>q.w==="pre")?`<span><i class="mp"></i>${tr("PMS möglich","PMS possible")}</span>`:"")+(fcN.some(q=>q.w!=="pre")?`<span><i class="mb"></i>${tr("Beschwerden möglich","Symptoms possible")}</span>`:"")}${nat?('<span><i style="border:2px solid var(--ovu)"></i>'+tr("Eisprung, geschätzt","Ovulation, estimated")+'</span>'):""}${(M.packs.length?`<span><i style="border:2px solid var(--akt)"></i>${tr("Wechseltag","Change day")}</span>${["akt","pau"].map(q=>`<span><i style="background:var(--${q});height:5px;border-radius:3px"></i>${pn(q,M.packs[M.packs.length-1])}</span>`).join("")}`:"")+Object.keys(PH).filter(k=>PH[k]&&(k==="men"||(k==="rest"?hor&&!M.pk:nat))).map(k=>`<span><i style="background:var(--${k});height:5px;border-radius:3px"></i>${PH[k]}</span>`).join("")}</div>`;
   if(keep)v.scrollTop=y;
   else{const a=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),1)/DAY,m=v.querySelector(`[data-m="${a}"]`);v.scrollTop=m.offsetTop-v.offsetTop-v.querySelector(".calhead").offsetHeight+4}
 }
@@ -723,7 +782,7 @@ function tempHTML(M){
   const se=tcSel!==null&&tcSel>=c.start&&tcSel<=end?db.days[iso(tcSel)]||{}:null;
   const info=se?`<b>${fMid(tcSel)}${tr(", Zyklustag",", cycle day")} ${tcSel-c.start+1}:</b> ${esc([se.temp?de(se.temp)+" °C"+(se.tx?(" "+tr("(ausgeklammert)","(excluded)")):""):"",cervix(se),se.cm!==undefined?(tr("Zervixschleim","Cervical mucus")+" ")+low(CM[se.cm]):""].filter(Boolean).join(", ")||tr("nichts eingetragen","nothing logged"))}`:tr("Tippe auf einen Tag, um die Werte zu sehen.","Tap a day to see its values.");
   const say=c.mode==="wd"||c.mode==="off"?tr("Mit deiner Verhütung bleibt die Kurve meist flach, weil in der Regel kein Eisprung stattfindet.","With your contraception the curve usually stays flat, because you usually don’t ovulate."):c.up?`${tr("Ab","From")} ${fShort(c.up.n)} ${tr("liegen drei Werte in Folge über den sechs davor. Das passt zu einem Eisprung um den","three readings in a row are above the six before. That fits ovulation around")} ${dot(fShort(c.up.n-1))}`:good.length<9?tr("Für eine Auswertung braucht es mindestens neun Werte in einem Zyklus.","It takes at least nine readings in one cycle to interpret the curve."):tr("Bisher ist kein klarer Anstieg zu erkennen.","No clear rise so far.");
-  return`<section class="sec"><h2>${tr("Temperaturkurve","Temperature curve")}</h2><div class="tcnav"><button data-tc="1" aria-label="${tr("Früherer Zyklus","Earlier cycle")}" ${tcI>=cs.length-1?"disabled":""}>${ICON.bk}</button><b>${tr("Zyklus ab","Cycle from")} ${fY(c.start)}</b><button data-tc="-1" aria-label="${tr("Späterer Zyklus","Later cycle")}" ${tcI?"":"disabled"}>${ICON.go}</button></div>
+  return`<section class="sec">${hinf(("<h2>"+tr("Temperaturkurve","Temperature curve")+"</h2>"),"temp")}<div class="tcnav"><button data-tc="1" aria-label="${tr("Früherer Zyklus","Earlier cycle")}" ${tcI>=cs.length-1?"disabled":""}>${ICON.bk}</button><b>${tr("Zyklus ab","Cycle from")} ${fY(c.start)}</b><button data-tc="-1" aria-label="${tr("Späterer Zyklus","Later cycle")}" ${tcI?"":"disabled"}>${ICON.go}</button></div>
   <svg class="tc" viewBox="0 0 360 ${ay+6}" role="img" aria-label="${tr("Temperaturkurve","Temperature curve")}. ${say}">${g}</svg>
   <p style="font-size:15px;margin-top:6px">${info}</p><p style="font-size:15px;margin-top:8px">${say}</p>
   <p class="note" style="margin-top:8px">${any?(tr("Punkte unter der Kurve: Stand der Zervix von tief bis hoch, ausgefüllt heißt weich.","Dots below the curve: position of the cervix from low to high, filled means soft.")+" "):""}${tr("Leere Kreise sind ausgeklammerte Werte. Die Auswertung ist eine Orientierung und nicht zur Verhütung geeignet.","Empty circles are excluded readings. This is only a guide and not suitable as contraception.")}</p></section>`;
@@ -740,10 +799,10 @@ function lenHTML(M){
   const av=M.C;if(M.own&&av>=lo&&av<=hi)g+=`<line x1="${X0}" x2="${X0+W}" y1="${y(av).toFixed(1)}" y2="${y(av).toFixed(1)}" stroke="var(--soft)" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${X0+W+5}" y="${(y(av)+4).toFixed(1)}">Ø ${av}</text>`;
   g+=`<polyline fill="none" stroke="var(--lut)" stroke-width="2" stroke-linejoin="round" points="${v.map((q,i)=>x(i).toFixed(1)+","+y(q).toFixed(1)).join(" ")}"/>`;
   v.forEach((q,i)=>g+=`<circle cx="${x(i).toFixed(1)}" cy="${y(q).toFixed(1)}" r="${i===sel?6:4.5}" fill="var(--lut)" stroke="var(--bg)" stroke-width="2"/>`);
-  if(mx-mn>0){const a=v.lastIndexOf(mx),b=v.lastIndexOf(mn);g+=`<text class="v" x="${x(a).toFixed(1)}" y="${(y(mx)-10).toFixed(1)}" text-anchor="middle">${mx}</text><text class="v" x="${x(b).toFixed(1)}" y="${(y(mn)+19).toFixed(1)}" text-anchor="middle">${mn}</text>`}
+  if(mx-mn>0){const a=v.lastIndexOf(mx),b=v.lastIndexOf(mn);g+=`<text class="v" x="${x(a).toFixed(1)}" y="${(y(mx)-10).toFixed(1)}" text-anchor="middle">${mx}</text><text class="v" x="${x(b).toFixed(1)}" y="${(y(mn)+19>Y0+H+4?y(mn)-10:y(mn)+19).toFixed(1)}" text-anchor="middle">${mn}</text>`}
   cs.forEach((c,i)=>{if((N-1-i)%(N>6?2:1)===0)g+=`<text x="${x(i).toFixed(1)}" y="${Y0+H+20}" text-anchor="middle">${esc(fMon(c.start))}</text>`;g+=chHit("len",i,x(i)-cw/2,cw,Y0+H+26)});
   const c=cs[sel],p=c&&M.per.find(p=>p.start===c.start),pl=p?p.end-p.start+1:0;
-  return`<section class="sec"><h2>${tr("Zykluslänge im Vergleich","Cycle length over time")}</h2><svg class="tc" viewBox="0 0 360 ${Y0+H+28}" role="img" aria-label="${esc(tr("Zykluslängen: ","Cycle lengths: ")+cs.map(c=>fY(c.start)+" "+tage(c.len)).join(", "))}">${g}</svg>
+  return`<section class="sec">${hinf(("<h2>"+tr("Zykluslänge im Vergleich","Cycle length over time")+"</h2>"),"zyk")}<svg class="tc" viewBox="0 0 360 ${Y0+H+28}" role="img" aria-label="${esc(tr("Zykluslängen: ","Cycle lengths: ")+cs.map(c=>fY(c.start)+" "+tage(c.len)).join(", "))}">${g}</svg>
   <p class="chi">${c?`<b>${tr("Zyklus ab ","Cycle from ")+fY(c.start)}:</b> ${tr(`${tage(c.len)}, davon ${tage(pl)} Periode`,`${tage(c.len)}, including ${tage(pl)} of period`)}`:tr("Tippe auf einen Punkt, um die Werte zu sehen.","Tap a dot to see its values.")}</p></section>`;
 }
 function painMon(){
@@ -765,13 +824,13 @@ function log(){
   const M=model(today()),done=M.cyc.filter(c=>c.real).reverse();
   let H=`<div class="top"><h1>${tr("Verlauf","History")}</h1><button class="ico" data-act="settings" aria-label="${tr("Einstellungen","Settings")}">${ICON.gear}</button></div>`;
   const pd=Object.keys(db.days).filter(k=>db.days[k].pain>0),pp=pd.filter(k=>isPer(db.days[k]));
-  const painS=!pd.length?"":`<section class="sec"><h2>${tr("Schmerzen","Pain")}</h2><p>${tage(pd.length)} ${tr("mit Schmerzen eingetragen, davon","with pain logged,")} ${pp.length} ${tr("während der Periode. Stärkster Wert:","of them during your period. Highest value:")} ${Math.max(...pd.map(k=>db.days[k].pain))} ${tr("von 10.","out of 10.")}</p>${painMon()}</section>`;
+  const painS=!pd.length?"":`<section class="sec">${hinf(("<h2>"+tr("Schmerzen","Pain")+"</h2>"),"pain")}<p>${tage(pd.length)} ${tr("mit Schmerzen eingetragen, davon","with pain logged,")} ${pp.length} ${tr("während der Periode. Stärkster Wert:","of them during your period. Highest value:")} ${Math.max(...pd.map(k=>db.days[k].pain))} ${tr("von 10.","out of 10.")}</p>${painMon()}</section>`;
   if(!done.length){H+=(M.off?`<p class="lead">${tr("Mit deiner Verhütung gibt es keinen Zyklus, den Takt auswerten könnte. Deine Einträge findest du im Kalender und im Bericht.","With your contraception there’s no cycle for Takt to analyse. You’ll find your entries in the calendar and the report.")}</p><button class="btn" style="margin-top:20px" data-act="report">${tr("Bericht für die Praxis","Report for your doctor")}</button>`:`<p class="lead">${tr("Hier erscheinen deine Zyklen, sobald du eine Periode eingetragen hast.","Your cycles will appear here once you’ve logged a period.")}</p><button class="btn" style="margin-top:20px" data-act="backfill">${tr("Periode nachtragen","Add past period")}</button>`)+painS+tempHTML(M);$("#log").innerHTML=H;return}
   if(!M.off)H+=`<div class="stats"><div><b>${M.C} <small>${tr("Tage","days")}</small></b><span>${tr("Zykluslänge","Cycle length")}${M.own?"":(" "+tr("(Vorgabe)","(default)"))}</span></div><div><b>${M.P} <small>${tr("Tage","days")}</small></b><span>${tr("Periode","Period")}</span></div><div><b>${M.own&&M.min!==M.max?M.min+"–"+M.max:M.own?M.min:"–"}</b><span>${tr("Kürzester bis längster","Shortest to longest")}</span></div></div>`;
   H+=lenHTML(M)+painS;
   H+=tempHTML(M);
   const pt=patterns(M);
-  if(!M.off||pt.list.length)H+=`<section class="sec"><h2>${tr("Deine Muster","Your patterns")}</h2>${pt.list.length?patList(pt.list.slice(0,8),M.mode==="wd"?tr("Blutung","Bleeding"):tr("Periode","Period"))+`<p class="note">${tr("Aus deinen letzten","From your last")} ${pt.n} ${tr("Zyklen mit Einträgen. Das zeigt nur, was oft zusammenfällt, und ist keine Diagnose.","cycles with entries. This only shows what often happens together and isn’t a diagnosis.")}</p>`:pt.n<3?`<p class="note">${tr("Takt sucht nach Symptomen, die sich zur selben Zeit im Zyklus wiederholen. Dafür braucht es drei abgeschlossene Zyklen mit Symptomen, bisher","Takt looks for symptoms that come back at the same time in your cycle. That takes three completed cycles with symptoms. So far there")} ${pt.n===1?tr("ist es einer","is one"):pt.n===0?tr("gibt es noch keinen","are none"):tr("sind es zwei","are two")}.</p>`:`<p class="note">${tr("In deinen letzten","In your last")} ${pt.n} ${tr("Zyklen wiederholt sich bisher nichts deutlich zur selben Zeit.","cycles, nothing clearly came back at the same time.")}</p>`}</section>`;
+  if(!M.off||pt.list.length)H+=`<section class="sec">${hinf(("<h2>"+tr("Deine Muster","Your patterns")+"</h2>"),"pms")}${pt.list.length?patList(pt.list.slice(0,8),M.mode==="wd"?tr("Blutung","Bleeding"):tr("Periode","Period"))+`<p class="note">${tr("Aus deinen letzten","From your last")} ${pt.n} ${tr("Zyklen mit Einträgen. Das zeigt nur, was oft zusammenfällt, und ist keine Diagnose. Der Kalender zeigt, wann sie wieder kommen könnten.","cycles with entries. This only shows what often happens together and isn’t a diagnosis. The calendar shows when they might come back.")}</p>`:pt.n<3?`<p class="note">${tr("Takt sucht nach Symptomen, die sich zur selben Zeit im Zyklus wiederholen. Dafür braucht es drei abgeschlossene Zyklen mit Symptomen, bisher","Takt looks for symptoms that come back at the same time in your cycle. That takes three completed cycles with symptoms. So far there")} ${pt.n===1?tr("ist es einer","is one"):pt.n===0?tr("gibt es noch keinen","are none"):tr("sind es zwei","are two")}.</p>`:`<p class="note">${tr("In deinen letzten","In your last")} ${pt.n} ${tr("Zyklen wiederholt sich bisher nichts deutlich zur selben Zeit.","cycles, nothing clearly came back at the same time.")}</p>`}</section>`;
   H+=`<button class="btn" style="margin-top:20px" data-act="report">${tr("Bericht für die Praxis","Report for your doctor")}</button>`;
   const mx=Math.max(...done.filter(c=>!c.odd&&!c.lost&&!c.pz).map(c=>c.end-c.start+1),1);
   H+=`<section class="sec"><h2>${M.off?tr("Blutungen","Bleeding"):tr("Deine Zyklen","Your cycles")}</h2>${pd.length?('<p class="note">'+tr("Die dunklen Balken zeigen deine Schmerzen, je höher, desto stärker.","The dark bars show your pain. Taller means stronger.")+'</p>'):""}<ul class="cyc">${done.map(c=>{
@@ -798,7 +857,7 @@ function symHTML(e){
 }
 function sleepHTML(e){
   if(!db.sleep&&e.sl===undefined&&e.sh===undefined)return"";
-  return`<div class="sec"><h2>${tr("Schlaf letzte Nacht","Sleep last night")}</h2>${one("sl",SL,e)}<label class="field"><span>${tr("Stunden","Hours")} <small>(optional)</small></span><input type="text" inputmode="decimal" id="sh" maxlength="5" placeholder="${tr("z. B. 7,5","e.g. 7.5")}" autocomplete="off"></label></div>`;
+  return`<div class="sec">${hinf(("<h2>"+tr("Schlaf letzte Nacht","Sleep last night")+"</h2>"),"schlaf")}${one("sl",SL,e)}<label class="field"><span>${tr("Stunden","Hours")} <small>(optional)</small></span><input type="text" inputmode="decimal" id="sh" maxlength="5" placeholder="${tr("z. B. 7,5","e.g. 7.5")}" autocomplete="off"></label></div>`;
 }
 function readH(x){if(!x.trim())return undefined;const m=x.trim().match(/^(\d{1,2})(?:[:.,](\d{1,2}))?\s*h?$/);if(!m)return null;const v=x.includes(":")?+m[1]+(+m[2]||0)/60:parseFloat(m[1]+"."+(m[2]||0));return v<=24?Math.round(v*4)/4:null}
 function ownSheet(){
@@ -817,11 +876,11 @@ function addOwn(){
 function nfpHTML(e,n){
   if(!db.nfp&&!e.temp&&!Object.keys(ONES).some(q=>e[q]!==undefined))return"";
   const md=modeAt(n);
-  return`<div class="sec"><h2><label for="tp">${tr("Temperatur nach dem Aufwachen","Temperature after waking up")}</label></h2><input type="text" inputmode="decimal" id="tp" maxlength="6" placeholder="${tr("z. B. 36,45","e.g. 36.45")}" autocomplete="off">
+  return`<div class="sec">${hinf(('<h2><label for="tp">'+tr("Temperatur nach dem Aufwachen","Temperature after waking up")+'</label></h2>'),"temp")}<input type="text" inputmode="decimal" id="tp" maxlength="6" placeholder="${tr("z. B. 36,45","e.g. 36.45")}" autocomplete="off">
   <button class="own" data-tx aria-pressed="${!!e.tx}"><i aria-hidden="true"></i><span>${tr("Wert ausklammern, z. B. wegen Fieber, Alkohol, wenig Schlaf oder anderer Uhrzeit","Exclude this reading, e.g. because of fever, alcohol, little sleep or a different time")}</span></button>
   ${e.sl===0&&e.temp&&!e.tx?('<p class="note" style="margin-top:10px">'+tr("Du hast schlecht geschlafen. Das kann den Wert verfälschen, vielleicht willst du ihn ausklammern.","You slept badly. That can distort the reading, so you may want to exclude it.")+'</p>'):""}
   ${md==="wd"||md==="off"?('<p class="note" style="margin-top:10px">'+tr("Mit deiner Verhütung bleibt die Kurve meist flach und zeigt keinen Eisprung.","With your contraception the curve usually stays flat and doesn’t show ovulation.")+'</p>'):""}</div>
-  <div class="sec"><h2>${tr("Zervix","Cervix")}</h2><h3 class="sub" style="margin-top:0">${tr("Stand","Position")}</h3>${one("cp",CP,e)}<h3 class="sub">${tr("Festigkeit","Firmness")}</h3>${one("cf",CF,e)}<h3 class="sub">${tr("Öffnung","Opening")}</h3>${one("co",CO,e)}<h3 class="sub">${tr("Zervixschleim","Cervical mucus")}</h3>${one("cm",CM,e)}</div>`;
+  <div class="sec">${hinf(("<h2>"+tr("Zervix","Cervix")+"</h2>"),"zerv")}<h3 class="sub" style="margin-top:0">${tr("Stand","Position")}</h3>${one("cp",CP,e)}<h3 class="sub">${tr("Festigkeit","Firmness")}</h3>${one("cf",CF,e)}<h3 class="sub">${tr("Öffnung","Opening")}</h3>${one("co",CO,e)}<h3 class="sub">${tr("Zervixschleim","Cervical mucus")}</h3>${one("cm",CM,e)}</div>`;
 }
 function packDay(e,n){
   const x=methAt(n);if(!e.r&&!(x&&METH[x.m][1]==="wd"))return"";const k=PACK[x&&PACK[x.m]?x.m:"ring"];
@@ -839,7 +898,7 @@ const one=(q,o,e)=>`<div class="chips">${o.map((s,i)=>s?`<button data-one="${q}"
 function painHTML(e){
   if(!db.diary&&e.pain===undefined&&!e.loc&&!e.at&&!e.ex&&!e.med&&!e.imp)return"";
   const more=e.pain>0||e.loc||e.at||e.ex||e.med||e.imp;
-  return`<div class="sec"><h2>${tr("Stärkster Schmerz an diesem Tag","Worst pain on this day")}</h2><div class="scale" role="group" aria-label="${tr("Schmerzstärke von 0 bis 10","Pain level from 0 to 10")}">${Array.from({length:11},(_,i)=>`<button data-pain="${i}" aria-pressed="${e.pain===i}">${i}</button>`).join("")}</div><div class="ends"><span>${tr("0 kein Schmerz","0 no pain")}</span><span>${tr("10 nicht auszuhalten","10 unbearable")}</span></div>
+  return`<div class="sec">${hinf(("<h2>"+tr("Stärkster Schmerz an diesem Tag","Worst pain on this day")+"</h2>"),"pain")}<div class="scale" role="group" aria-label="${tr("Schmerzstärke von 0 bis 10","Pain level from 0 to 10")}">${Array.from({length:11},(_,i)=>`<button data-pain="${i}" aria-pressed="${e.pain===i}">${i}</button>`).join("")}</div><div class="ends"><span>${tr("0 kein Schmerz","0 no pain")}</span><span>${tr("10 nicht auszuhalten","10 unbearable")}</span></div>
   ${e.pain>=8?('<p class="alert">'+tr("Ist der Schmerz neu, plötzlich oder kaum auszuhalten, oder kommen Fieber oder Ohnmacht dazu? Dann warte nicht ab: 116 117, im Notfall 112.","Is the pain new, sudden or almost unbearable, or do you also have a fever or feel faint? Don’t wait. In Germany call 116 117, in an emergency 112.")+'</p>'):""}
   ${more?`<h3 class="sub">${tr("Wo tut es weh?","Where does it hurt?")}</h3>${chips("loc",e)}<h3 class="sub">${tr("Schmerzen dabei?","Does any of this hurt?")}</h3>${chips("at",e)}<h3 class="sub">${tr("Außerdem","Also")}</h3>${chips("ex",e)}
   ${e.ex&&(e.ex.includes("Blut im Stuhl")||e.ex.includes("Blut im Urin"))?('<p class="alert">'+tr("Lass Blut im Stuhl oder Urin bitte zeitnah ärztlich abklären.","Please see a doctor soon about blood in your stool or urine.")+'</p>'):""}
@@ -851,10 +910,11 @@ const head=t=>`<div class="top"><h2>${t}</h2><button class="ico" data-act="close
 function daySheet(n){
   const M=model(today()),x=at(M,n),e=db.days[iso(n)]||{};
   const pre=x?`<p><span class="${x.ph}" style="font-weight:600">${pn(x.ph,x.c)}</span>${x.c.pk?`${tr(", Tag",", day")} ${x.d}${x.chg&&n>=M.t?". "+PACK[x.c.m][x.chg]:x.bl&&n>=M.t?tr(". Blutung wahrscheinlich",". Bleeding likely"):""}`:`${tr(", Zyklustag",", cycle day")} ${x.d}`}${x.egg&&x.c.up?tr(". Eisprung laut Temperatur um diesen Tag",". Ovulation around this day based on temperature"):x.egg?tr(". Eisprung wahrscheinlich um diesen Tag",". Ovulation probably around this day"):x.fert?tr(". Schwangerschaft möglich",". Pregnancy possible"):""}</p>`:"";
-  if(n>M.t){sheet(head(fLong(n))+pre+`<p class="note" style="margin:10px 0 18px">${x?(x.c.pk?PACK[x.c.m][x.ph==="akt"?"ion":"ioff"]:INFO[x.ph])+" ":""}${M.pz?"":(tr("Vorhersagen für die Zukunft sind Schätzungen.","Predictions are estimates.")+" ")}${tr("Eintragen kannst du ab dem Tag selbst.","You can log entries once the day arrives.")}</p><button class="btn" data-act="close">${tr("Schließen","Close")}</button>`,fLong(n));return}
+  if(n>M.t){const fq=(forecast(M).get(n)||[]).map(q=>({...q,next:0}));
+    sheet(head(fLong(n))+pre+(fq.length?`<div class="sec" style="margin-top:16px">${hinf(fq.every(q=>q.w==="pre"&&!isPos(q))?("<h2>"+tr("PMS möglich","PMS possible")+"</h2>"):("<h2>"+tr("Um diese Zeit möglich","Possible around this time")+"</h2>"),"pms")}${patList(fq.slice(0,6),M.mode==="wd"?tr("Blutung","Bleeding"):tr("Periode","Period"))}</div>`:"")+`<p class="note" style="margin:10px 0 18px">${x?(x.c.pk?PACK[x.c.m][x.ph==="akt"?"ion":"ioff"]:INFO[x.ph])+" ":""}${M.pz?"":(tr("Vorhersagen für die Zukunft sind Schätzungen.","Predictions are estimates.")+" ")}${tr("Eintragen kannst du ab dem Tag selbst.","You can log entries once the day arrives.")}</p><button class="btn" data-act="close">${tr("Schließen","Close")}</button>`,fLong(n));return}
   const top=$(".sheet")?$(".sheet").scrollTop:0;
-  sheet(head(fLong(n))+pre+`<div class="sec" style="margin-top:16px"><h2>${tr("Blutung","Bleeding")}</h2>${flowRow(e.f,db.days[iso(n)])}${ownBtn(e)}${bleedNote(n,e)}</div>${packDay(e,n)}${painHTML(e)}${sleepHTML(e)}${nfpHTML(e,n)}
-  <div class="sec"><h2>${tr("Symptome","Symptoms")}</h2>${symHTML(e)}</div>
+  sheet(head(fLong(n))+pre+`<div class="sec" style="margin-top:16px">${hinf(("<h2>"+tr("Blutung","Bleeding")+"</h2>"),"blut")}${flowRow(e.f,db.days[iso(n)])}${ownBtn(e)}${bleedNote(n,e)}</div>${packDay(e,n)}${painHTML(e)}${sleepHTML(e)}${nfpHTML(e,n)}
+  <div class="sec">${hinf(("<h2>"+tr("Symptome","Symptoms")+"</h2>"),"pms")}${symHTML(e)}</div>
   <div class="sec"><h2><label for="dn">${tr("Notiz","Note")}</label></h2><textarea id="dn" data-n="${n}" maxlength="1000" rows="3"></textarea></div>
   <button class="btn" style="margin-top:18px" data-act="close">${tr("Fertig","Done")}</button>`,fLong(n));
   $(".sheet").dataset.n=n;$("#dn").value=e.n||"";if($("#med"))$("#med").value=e.med||"";if($("#tp"))$("#tp").value=e.temp?de(e.temp):"";if($("#sh"))$("#sh").value=e.sh!==undefined?String(e.sh).replace(".",tr(",",".")):"";$(".sheet").scrollTop=top;
@@ -888,19 +948,20 @@ function aboutSheet(){
     f(tr("Zyklusring","Cycle ring"),tr("zeigt auf einen Blick Zyklustag, Phase und die nächste Periode","shows your cycle day, phase and next period at a glance")),
     f(tr("Phasenvorhersage","Phase prediction"),tr("Menstruation, Follikelphase, Eisprung und Lutealphase, im Kalender bis zu 12 Monate voraus","menstruation, follicular phase, ovulation and luteal phase, up to 12 months ahead in the calendar")),
     f(tr("Pause","Pause"),tr("schaltet die Vorhersage ab, zum Beispiel in der Schwangerschaft, Stillzeit oder in den Wechseljahren","turns predictions off, for example during pregnancy, breastfeeding or menopause")),
-    f(tr("Kalender","Calendar"),tr("vergangene Perioden einfach durch Antippen nachtragen","add past periods with a tap")),
+    f(tr("Kalender","Calendar"),tr("vergangene Perioden einfach durch Antippen nachtragen und nach bis zu drei Symptomen filtern","add past periods with a tap and filter by up to three symptoms")),
     f(tr("Tageseintrag","Daily log"),tr("Blutungsstärke, Symptome, eigene Symptome, Schlaf und Notizen","bleeding, symptoms, custom symptoms, sleep and notes")),
     f(tr("Verhütung","Contraception"),tr("passt die Vorhersage an die Methode an und zeigt bei Ring, Pille und Pflaster die Wechseltage","adapts predictions to your method and shows change days for ring, pill and patch")),
     f(tr("Temperatur und Zervix","Temperature and cervix"),tr("Temperaturkurve mit Auswertung, Zervixschleim und Stand der Zervix","temperature curve with interpretation, cervical mucus and position of the cervix")),
     f(tr("Schmerztagebuch","Pain diary"),tr("auf Wunsch zuschaltbar, zum Beispiel bei starken Regelschmerzen oder Verdacht auf Endometriose","optional, for example for strong period pain or suspected endometriosis")),
-    f(tr("Muster","Patterns"),tr("findet Symptome, die immer wieder zur selben Zeit im Zyklus auftreten","finds symptoms that keep coming back at the same time in your cycle")),
+    f(tr("Muster","Patterns"),tr("findet Symptome, die immer wieder zur selben Zeit im Zyklus auftreten, und zeigt im Kalender, wann PMS oder andere Beschwerden kommen könnten","finds symptoms that keep coming back at the same time in your cycle and shows in the calendar when PMS or other symptoms might come")),
+    f(tr("Erklärungen","Explanations"),tr("was typisch ist und wann du etwas abklären lassen solltest, mit Quellen","what’s typical and when to see a doctor, with sources")),
     f(tr("Verlauf","History"),tr("alle Zyklen mit Länge, Phasen und Schmerzen, dazu Grafiken über die Monate","all cycles with length, phases and pain, plus charts over the months")),
     f(tr("Bericht für die Praxis","Report for your doctor"),tr("PDF für den Termin in der gynäkologischen Praxis, auf Deutsch oder Englisch","PDF for your gynaecology appointment, in German or English")),
     f(tr("Sicherung","Backup"),tr("Einträge als Datei speichern und wieder laden","save your entries as a file and load them again"))].join("")}</ul><p style="margin-top:6px;font-size:15px">${tr("Läuft offline, im Dunkelmodus, auf Deutsch und Englisch und in fünf Farben.","Works offline, in dark mode, in German and English and in five colours.")}</p></div>
   <div class="sec"><h2>${tr("Datenschutz","Privacy")}</h2><p>${tr("Kein Konto, keine Werbung, kein Abo. Alle Einträge bleiben auf deinem Handy, außer du teilst sie selbst.","No account, no ads, no subscription. All entries stay on your phone unless you share them yourself.")}</p><p>${tr("Die App-Dateien liegen auf GitHub. Beim Laden sieht GitHub wie jede Webseite deine IP-Adresse, aber keine Einträge.","The app’s files are hosted on GitHub. When they load, GitHub sees your IP address like any website does, but none of your entries.")}</p></div>
   <div class="sec"><h2>${tr("Weitergeben","Share Takt")}</h2><p>${tr("Link auf dem Handy öffnen und „Zum Home-Bildschirm“ wählen. Die App zeigt die Schritte für Safari, Chrome und Android.","Open the link on a phone and choose “Add to Home Screen”. The app shows the steps for Safari, Chrome and Android.")}</p><p><a href="https://yvettemaus.github.io/takt/" target="_blank" rel="noopener">yvettemaus.github.io/takt</a></p></div>
   <div class="sec"><h2>${tr("Bitte beachten","Please note")}</h2><p>${tr("Alle Vorhersagen sind Schätzungen. Takt eignet sich nicht zur Verhütung, stellt keine Diagnosen und ersetzt keine ärztliche Untersuchung.","All predictions are estimates. Takt isn’t suitable as contraception, doesn’t make diagnoses and doesn’t replace seeing a doctor.")}</p></div>
-  <p class="note" style="margin-top:22px">${tr("Takt, Version 5. Der Code ist offen:","Takt, version 5. The code is open:")} <a href="${REPO}" target="_blank" rel="noopener">github.com/YvetteMaus/takt</a></p></div>`,tr("Über Takt","About Takt"));
+  <p class="note" style="margin-top:22px">${tr("Takt, Version 6.1. Der Code ist offen:","Takt, version 6.1. The code is open:")} <a href="${REPO}" target="_blank" rel="noopener">github.com/YvetteMaus/takt</a></p></div>`,tr("Über Takt","About Takt"));
 }
 /* Feedback: geht über die Mail-App oder GitHub der Person, Einträge sind nie dabei */
 let fb={k:"bug",t:""};
@@ -934,7 +995,7 @@ function settings(){
   <div class="sec"><h2>${tr("Daten","Data")}</h2><p class="note" style="margin-bottom:12px">${tr("Alles liegt nur auf diesem Handy. Wenn du die App löschst oder das Handy wechselst, sind die Einträge weg, außer du hast sie gesichert.","Everything is stored on this phone only. If you delete the app or change phones, your entries are gone unless you’ve backed them up.")}</p>
   <button class="btn alt" data-act="export">${tr("Sicherung speichern","Save backup")}</button><button class="btn alt" data-act="import">${tr("Sicherung laden","Load backup")}</button><button class="btn alt" data-act="install">${tr("Anleitung: Auf den Home-Bildschirm","How to add Takt to your Home Screen")}</button><button class="btn warn" data-act="wipe">${tr("Alle Einträge löschen","Delete all entries")}</button></div>
   <div class="sec"><h2>Feedback</h2><p class="note" style="margin-bottom:12px">${tr("Klappt etwas nicht, oder fehlt dir etwas?","Is something not working, or is something missing?")}</p><button class="btn alt" data-act="feedback">${tr("Feedback geben","Give feedback")}</button></div>
-  <div class="sec"><h2>${tr("Was die Vorhersage kann","What predictions can do")}</h2><p class="note">${tr("Sie rechnet mit dem Durchschnitt deiner letzten Zyklen und zählt den Eisprung von der nächsten Periode zurück. Mit einer Temperaturkurve schätzt sie ihn aus dem Anstieg. Beides kann um mehrere Tage danebenliegen.","They use the average of your last cycles and count back from your next period to ovulation. With a temperature curve, ovulation is estimated from the rise. Both can be off by several days.")}</p><p class="note">${tr("Sie eignet sich nicht zur Verhütung und nicht als Diagnose. Trag deine Verhütung ein, damit Takt sich anpasst. In der Stillzeit und in den Wechseljahren passen die Phasen meist nicht, dann kannst du die Vorhersage pausieren.","They’re not suitable as contraception or as a diagnosis. Set your contraception so Takt can adapt. While breastfeeding and during menopause, the phases usually don’t fit, so you can pause predictions.")}</p><p class="note">${tr("Bleibt deine Periode länger aus oder verändert sich dein Zyklus stark, lass das ärztlich abklären.","If your period stays away for longer or your cycle changes a lot, get it checked by a doctor.")}</p><p class="note" style="margin-top:20px">${tr("Takt, Version 5","Takt, version 5")}</p></div>`,tr("Einstellungen","Settings"));
+  <div class="sec"><h2>${tr("Was die Vorhersage kann","What predictions can do")}</h2><p class="note">${tr("Sie rechnet mit dem Durchschnitt deiner letzten Zyklen und zählt den Eisprung von der nächsten Periode zurück. Mit einer Temperaturkurve schätzt sie ihn aus dem Anstieg. Beides kann um mehrere Tage danebenliegen.","They use the average of your last cycles and count back from your next period to ovulation. With a temperature curve, ovulation is estimated from the rise. Both can be off by several days.")}</p><p class="note">${tr("Sie eignet sich nicht zur Verhütung und nicht als Diagnose. Trag deine Verhütung ein, damit Takt sich anpasst. In der Stillzeit und in den Wechseljahren passen die Phasen meist nicht, dann kannst du die Vorhersage pausieren.","They’re not suitable as contraception or as a diagnosis. Set your contraception so Takt can adapt. While breastfeeding and during menopause, the phases usually don’t fit, so you can pause predictions.")}</p><p class="note">${tr("Bleibt deine Periode länger aus oder verändert sich dein Zyklus stark, lass das ärztlich abklären.","If your period stays away for longer or your cycle changes a lot, get it checked by a doctor.")}</p><p class="note" style="margin-top:20px">${tr("Takt, Version 6.1","Takt, version 6.1")}</p></div>`,tr("Einstellungen","Settings"));
 }
 
 /* ---------- Installation ---------- */
@@ -986,11 +1047,30 @@ async function give(file,done){
   }
   const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=file.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);done();
 }
+/* Sicherung und Handy zusammenführen: Es geht nichts verloren. Widersprechen sich zwei Angaben, gilt die Seite mit dem jüngsten Eintrag */
+function mergeDay(a,b){
+  const r={...a,...b};
+  for(const q in LISTS){const u=LISTS[q].filter(x=>(a[q]||[]).includes(x)||(b[q]||[]).includes(x));if(u.length)r[q]=u}
+  const o=names([...(b.own||[]),...(a.own||[])]);if(o.length)r.own=o;
+  if(b.temp!==undefined&&!b.tx)delete r.tx;
+  if(a.n&&b.n)r.n=b.n.includes(a.n)?b.n:a.n.includes(b.n)?a.n:(b.n+"\n"+a.n).slice(0,1000);
+  return r;
+}
+function merge(n){
+  const last=x=>Object.keys(x.days).sort().pop()||"",mine=db.ready&&last(db)>last(n);
+  for(const k in n.days){const a=db.days[k],b=n.days[k];db.days[k]=!a?b:mine?mergeDay(b,a):mergeDay(a,b)}
+  if(!mine)db.set=n.set;
+  if(n.meth.length&&(!mine||!db.meth.length))db.meth=n.meth;
+  if(n.pause.length&&!mine)db.pause=n.pause;else if(!db.pause.length)db.pause=n.pause.filter(x=>x.to);
+  if((n.rep.name||n.rep.q)&&(!mine||!db.rep.name&&!db.rep.q))db.rep=n.rep;
+  db.diary=db.diary||n.diary;db.nfp=db.nfp||n.nfp;db.sleep=db.sleep||n.sleep;db.own=names([...db.own,...n.own]);
+  if(!db.ready){db.theme=n.theme;paint()}
+}
 $("#file").addEventListener("change",async e=>{
   const f=e.target.files[0];e.target.value="";if(!f)return;
   try{
-    const o=JSON.parse(await f.text());if(!o||typeof o.days!=="object"||o.app!=="takt")throw 0;
-    const n=clean(o),k=Object.keys(n.days).length;db.days={...db.days,...n.days};db.set=n.set;if(n.meth.length)db.meth=n.meth;db.diary=db.diary||n.diary;db.nfp=db.nfp||n.nfp;db.sleep=db.sleep||n.sleep;db.own=names([...db.own,...n.own]);if(n.rep.name||n.rep.q)db.rep=n.rep;if(n.pause.length)db.pause=n.pause;if(!db.ready){db.theme=n.theme;paint()}db.ready=true;save();
+    const o=JSON.parse(await f.text());if(!o||!o.days||typeof o.days!=="object"||Array.isArray(o.days)||o.app!=="takt")throw 0;
+    const n=clean(o),k=Object.keys(n.days).length;merge(n);db.ready=true;save();
     $("#layer").innerHTML="";$("#app").inert=false;step=null;sel=null;draw();say(k===1?tr("1 Tag geladen","1 day loaded"):k+(" "+tr("Tage geladen","days loaded")));
   }catch(_){say(tr("Diese Datei ist keine Takt-Sicherung. Such nach „Takt-Sicherung“ in deinen Dateien.","This file isn’t a Takt backup. Look for “Takt-backup” or “Takt-Sicherung” in your files."))}
 });
@@ -1155,14 +1235,15 @@ function draw(keep){
 }
 const ACT={
   settings,close:closeSheet,report:reportSheet,pdf:makeReport,meth:methSheet,
-  news(){db.seen=5;save();settings()},
+  news(){const n=db.seen;db.seen=6;save();if(n===5){tab="cal";draw()}else settings()},
+  filter:filterSheet,flclear(){fl=[];if($(".veil"))filterSheet();else cal(true)},
   pause(){pzR="";pauseSheet()},about:aboutSheet,feedback:fbSheet,
   pzon(){const f=iso(today()),l=db.pause[db.pause.length-1];if(l&&l.to===f){delete l.to;if(pzR)l.r=pzR}else db.pause.push({from:f,...(pzR?{r:pzR}:{})});save();sel=null;which=0;tab="home";settings();say(tr("Vorhersage pausiert","Predictions paused"))},
   pzoff(){const x=pzNow(),f=iso(today());if(x){if(x.from===f)db.pause.pop();else x.to=f}save();sel=null;which=0;tab="home";settings();say(tr("Vorhersage läuft wieder","Predictions are back on"))},
   fbmail(){const x=fbText();if(x)location.href=`mailto:${MAIL}?subject=${encodeURIComponent(x.t)}&body=${encodeURIComponent(x.b.replace(/\n/g,"\r\n"))}`},
   fbgit(){const x=fbText();if(x)window.open(`${REPO}/issues/new?title=${encodeURIComponent(x.t+": "+x.b.split("\n")[0].slice(0,60))}&body=${encodeURIComponent(x.b)}`,"_blank","noopener")},
   async fbcopy(){try{await navigator.clipboard.writeText(MAIL);say(tr("Adresse kopiert","Address copied"))}catch(e){say(MAIL)}},
-  nopred(){db.pause=[{from:iso(today())}];db.ready=true;db.seen=5;save();draw()},
+  nopred(){db.pause=[{from:iso(today())}];db.ready=true;db.seen=6;save();draw()},
   own:ownSheet,
   sleep(){db.sleep=!db.sleep;save();const y=$(".sheet").scrollTop;settings();$(".sheet").scrollTop=y},
   ownnew(){keep();ownOpen=true;daySheet(+$(".sheet").dataset.n);$("#on").focus()},
@@ -1192,7 +1273,7 @@ export:exportData,import:()=>$("#file").click(),
   backfill(){edit=true;tab="cal";draw()},
   install(){sheet(head(tr("Auf den Home-Bildschirm","Add to Home Screen"))+(standalone()?('<p class="note">'+tr("Du hast Takt schon installiert. Die Schritte kannst du anderen zeigen.","You’ve already installed Takt. You can show these steps to others.")+'</p>'):"")+howHTML()+(!standalone()&&Object.keys(db.days).length?('<p class="note">'+tr("Schon etwas im Browser eingetragen? Speichere vorher in den Einstellungen eine Sicherung und lade sie danach in der App.","Already logged something in the browser? Save a backup in Settings first and load it in the app afterwards.")+'</p>'):""),tr("Anleitung","How to"))},
   skip(){step="date";setup();$("#setup").scrollTop=0},
-  nodate(){db.ready=true;db.seen=5;save();draw()},
+  nodate(){db.ready=true;db.seen=6;save();draw()},
   start(){
     const v=$("#d0")?$("#d0").value:"",e=$("#e0"),t=today(),md=db.meth[0]?METH[db.meth[0].m][1]:"full",p=$("#mp")?$("#mp").value:"";
     if(p&&num(p)>t){e.textContent=tr("Das Datum darf nicht in der Zukunft liegen.","The date can’t be in the future.");e.hidden=false;return}
@@ -1200,10 +1281,10 @@ export:exportData,import:()=>$("#file").click(),
     if($("#mo"))db.meth[0].on=+$("#mo").value;
     if(v)for(let i=0;i<db.set.period&&num(v)+i<=t;i++)setDay(num(v)+i,md==="iud"?{p:true}:{f:2});
     if(p)setDay(num(p),{r:"in"});
-    db.ready=true;db.seen=5;save();sel=null;draw();
+    db.ready=true;db.seen=6;save();sel=null;draw();
   },
   wipe(){sheet(head(tr("Alle Einträge löschen?","Delete all entries?"))+('<p style="margin:6px 0 18px">'+tr("Das lässt sich nur mit einer Sicherung rückgängig machen.","You can only undo this with a backup.")+'</p><button class="btn" data-act="wiped">'+tr("Endgültig löschen","Delete permanently")+'</button><button class="btn alt" data-act="settings">'+tr("Abbrechen","Cancel")+'</button>'),tr("Löschen","Delete"))},
-  wiped(){db={...fresh(),lang:LANG};save();paint();fb={k:"bug",t:""};chS={};try{Object.keys(localStorage).filter(k=>k.startsWith(KEY+".alt")).forEach(k=>localStorage.removeItem(k))}catch(e){}$("#layer").innerHTML="";$("#app").inert=false;tab="home";step=null;sel=null;which=0;draw();say(tr("Alles gelöscht","Everything deleted"))}
+  wiped(){db={...fresh(),lang:LANG};save();paint();fb={k:"bug",t:""};chS={};fl=[];try{Object.keys(localStorage).filter(k=>k.startsWith(KEY+".alt")).forEach(k=>localStorage.removeItem(k))}catch(e){}$("#layer").innerHTML="";$("#app").inert=false;tab="home";step=null;sel=null;which=0;draw();say(tr("Alles gelöscht","Everything deleted"))}
 };
 document.addEventListener("click",e=>{
   if(e.target.classList.contains("veil")){closeSheet();return}
@@ -1212,6 +1293,8 @@ document.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;const d=b.dataset;
   if(d.theme){db.theme=d.theme;save();paint();const y=$(".sheet").scrollTop;settings();$(".sheet").scrollTop=y;return}
   if(d.why){const x=pzNow();if(x){if(x.r===d.why)delete x.r;else x.r=d.why;save()}else pzR=pzR===d.why?"":d.why;pauseSheet();return}
+  if(d.inf){const p=b.closest(".hi").nextElementSibling,on=p.hidden;p.hidden=!on;b.setAttribute("aria-expanded",on);on?infO.add(d.inf):infO.delete(d.inf);return}
+  if(d.fl){const i=fl.indexOf(d.fl);if(i>=0)fl.splice(i,1);else if(fl.length>2){say(tr("Höchstens drei auf einmal.","Three at most."));return}else fl.push(d.fl);filterSheet();return}
   if(d.fb){keep();fb.k=d.fb;fbSheet();return}
   if(d.act)return ACT[d.act]();
   if(d.tab){edit=false;tab=d.tab;sel=null;draw();return}
@@ -1243,13 +1326,20 @@ document.addEventListener("input",e=>{
   if(i==="sm"){db.meth=e.target.value?[{m:e.target.value,from:""}]:[];save();$("#sb").innerHTML=setupBox(e.target.value)}
 });
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="on"){e.preventDefault();ACT.ownsave();return}if(e.key==="Escape"&&$(".veil"))closeSheet()});
+/* Ist die App zweimal offen, übernimmt dieses Fenster, was das andere inzwischen gespeichert hat */
+function sync(){
+  let raw=null;try{raw=localStorage.getItem(KEY)}catch(e){}if(!raw||raw===lastRaw)return;
+  try{db=clean(JSON.parse(raw))}catch(e){return}
+  lastRaw=raw;relang();paint();sel=null;if(!$(".veil"))draw(true);
+}
+/* Neuer Tag: auch wenn die App über Mitternacht offen bleibt */
 let shown=today();
-document.addEventListener("visibilitychange",()=>{
-  if(document.hidden)keep()
-  else if(shown!==today()){shown=today();sel=null;if(!$(".veil")&&db.ready)draw()}
-});
+function newDay(){if(shown!==today()){shown=today();sel=null;if(!$(".veil")&&db.ready)draw()}}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)keep();else{sync();newDay()}});
+addEventListener("storage",e=>{if(e.key===KEY)sync()});
+setInterval(newDay,20000);
 draw();
-try{if(isSecureContext&&/^http/.test(location.protocol))navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
+try{if(isSecureContext&&/^http/.test(location.protocol))navigator.serviceWorker.register("sw.js").then(r=>r.update()).catch(()=>{})}catch(e){}
 </script>
 </body>
 </html>
