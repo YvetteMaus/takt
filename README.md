@@ -1,6 +1,6 @@
 # Takt
 
-Eine einfache App zum Tracken der Periode, ohne nervige Abomodelle. Warum muss sowas überhaupt Geld kosten?
+Eine einfache App zum Tracken des Zyklus und Endometriose, ohne nervige Abomodelle. Warum muss sowas überhaupt Geld kosten?
 
 **App öffnen:** https://yvettemaus.github.io/takt/
 
