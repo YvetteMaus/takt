@@ -20,7 +20,7 @@ Eine einfache App zum Tracken des Zyklus und Endometriose, ohne nervige Abomodel
 - **Bericht für die Praxis:** PDF für den Termin in der gynäkologischen Praxis, auf Deutsch oder Englisch
 - **Sicherung:** Einträge als Datei speichern und wieder laden
 
-Läuft offline, im Dunkelmodus, auf Deutsch und Englisch und in fünf Farben.
+Läuft offline, hell oder dunkel, auf Deutsch und Englisch und in fünf Farben.
 
 ## Datenschutz
 
